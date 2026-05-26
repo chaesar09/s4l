@@ -1,1743 +1,1330 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S4 League - Style Over Substance, Substance Over All</title>
-    <!-- Inline SVG favicon to avoid 404 for /favicon.ico -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0a'/%3E%3Ctext x='50' y='55' font-size='50' text-anchor='middle' fill='%2300ffff' font-family='Arial, Helvetica, sans-serif'%3E%3Cs%3E%3C/text%3E%3C/text%3E%3C/svg%3E">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom Styles -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Taman Wisata Mata Air Ciburial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <style>
         :root {
-            --primary-dark: #0A0A0A;
-            --secondary-dark: #121212;
-            --neon-cyan: #00FFFF;
-            --neon-magenta: #FF00FF;
-            --neon-purple: #BF00FF;
-            --light-gray: #E0E0E0;
+            --bg: #0a1428;
+            --primary: #1a3d2e;
+            --accent: #00ff9d;
+            --text: #e0f7fa;
+            --card: rgba(26, 61, 46, 0.6);
+            --glow: 0 0 20px rgba(0, 255, 157, 0.5);
         }
-        
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--primary-dark);
-            color: white;
-            overflow-x: hidden;
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
             font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.7;
         }
-        
-        /* Neon Glow Effect */
-        .neon-cyan {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
-        }
-        
-        .neon-magenta {
-            color: var(--neon-magenta);
-            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
-        }
-        
-        .neon-purple {
-            color: var(--neon-purple);
-            text-shadow: 0 0 10px rgba(191, 0, 255, 0.7);
-        }
-        
-        .neon-border-cyan {
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-        }
-        
-        .neon-border-magenta {
-            border: 2px solid var(--neon-magenta);
-            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
-        }
-        
-        /* Button Styles */
-        .btn-primary {
-            background-color: var(--neon-cyan);
-            color: var(--primary-dark);
-            font-weight: 700;
-            padding: 12px 30px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
-        }
-        
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--neon-cyan);
-            font-weight: 700;
-            padding: 12px 30px;
-            border: 2px solid var(--neon-cyan);
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-secondary:hover {
-            background-color: var(--neon-cyan);
-            color: var(--primary-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
-        }
-        
-        /* Card Styles */
-        .game-card {
-            background-color: rgba(18, 18, 18, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .game-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
-        }
-        
-        /* Navigation */
-        .navbar {
-            background-color: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(10px);
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav {
             position: fixed;
-            width: 100%;
+            top: 0; left: 0; right: 0;
             z-index: 1000;
-            transition: all 0.3s ease;
+            padding: 0.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 20, 40, 0.7);
+            transition: 0.3s;
         }
-        
-        .navbar.scrolled {
-            padding: 10px 0;
-            background-color: rgba(10, 10, 10, 0.95);
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: var(--glow);
         }
-        
-        .nav-link {
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-weight: 500;
             position: relative;
-            transition: color 0.3s ease;
+            transition: 0.3s;
         }
-        
-        .nav-link::after {
+        .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--accent); text-shadow: var(--glow); }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+        .dropdown-toggle::after {
+            content: '▼';
+            font-size: 0.7rem;
+            transition: transform 0.3s;
+        }
+        .dropdown.active .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+        .dropdown-toggle:hover {
+            color: var(--accent);
+            text-shadow: var(--glow);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
             left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--neon-cyan);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-        
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--neon-cyan);
-        }
-        
-        /* Mobile Menu */
-        .mobile-menu {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 80%;
-            max-width: 300px;
-            height: 100vh;
-            background-color: var(--secondary-dark);
-            transition: right 0.3s ease;
+            background: rgba(10, 20, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            min-width: 180px;
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 157, 0.2);
             z-index: 1001;
-            padding-top: 80px;
         }
-        
-        .mobile-menu.active {
-            right: 0;
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
-        
-        .mobile-menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
+        .dropdown-menu a {
+            display: block;
+            padding: 0.7rem 1.5rem;
+            transition: all 0.2s;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--accent);
+            padding-left: 2rem;
+        }
+        .dropdown-menu a::after {
             display: none;
         }
-        
-        .mobile-menu-overlay.active {
-            display: block;
+
+        /* Burger Menu */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 1001;
         }
-        
-        /* Hero Section with Video Background */
-        .hero-section {
-            height: 100vh;
+        .burger span {
+            height: 3px;
+            width: 100%;
+            background-color: var(--accent);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* HERO WITH VIDEO */
+        .hero {
+            /* reduce hero video size so it's less dominating */
+            height: 70vh;
             position: relative;
-            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        
-        .hero-video-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            text-align: center;
             overflow: hidden;
-            z-index: -2;
         }
-        
+
+        /* VIDEO BACKGROUND */
         .hero-video {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            transform: translateX(-50%) translateY(-50%);
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             object-fit: cover;
+            z-index: 1;
         }
-        
-        .hero-video-fallback {
+
+        #/* OVERLAY */
+        .hero::before {
+            content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            z-index: -1;
+            inset: 0;
+            background: linear-gradient(rgba(10,20,40,0.85), rgba(10,20,40,0.95));
+            z-index: 2;#
         }
-        
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, 
-                rgba(10, 10, 10, 0.7) 0%, 
-                rgba(10, 10, 10, 0.4) 50%, 
-                rgba(10, 10, 10, 0.7) 100%);
-            z-index: -1;
-        }
-        
+
         .hero-content {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            max-width: 1200px;
-            padding: 0 20px;
+            z-index: 3;
+            max-width: 900px;
+            padding: 2rem;
         }
-        
-        /* Video Background for Other Sections */
-        .video-bg-section {
-            position: relative;
-            overflow: hidden;
+        .hero h1 {
+            font-size: 3.6rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0,255,157,0.7);
+            animation: glow 2s infinite alternate;
         }
-        
-        .video-bg-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
         }
-        
-        .video-bg {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            transform: translateX(-50%) translateY(-50%);
-            object-fit: cover;
-            opacity: 0.3;
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.4s;
+            box-shadow: var(--glow);
         }
-        
-        .video-bg-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, 
-                rgba(10, 10, 10, 0.9) 0%, 
-                rgba(10, 10, 10, 0.7) 100%);
-            z-index: 1;
-        }
-        
-        .video-bg-content {
-            position: relative;
-            z-index: 2;
-        }
-        
-        /* News Card */
-        .news-card {
-            background-color: rgba(18, 18, 18, 0.7);
-            border-left: 4px solid var(--neon-cyan);
-            transition: all 0.3s ease;
-        }
-        
-        .news-card:hover {
-            background-color: rgba(18, 18, 18, 0.9);
-            transform: translateX(5px);
-        }
-        
-        /* Mode Carousel */
-        .mode-card {
-            background-color: rgba(18, 18, 18, 0.8);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .mode-card:hover {
-            transform: scale(1.05);
-            border: 1px solid var(--neon-cyan);
-        }
-        
-        .mode-card.active {
-            border: 2px solid var(--neon-magenta);
-            transform: scale(1.05);
-        }
-        
-        /* Community Section */
-        .social-card {
-            background-color: rgba(18, 18, 18, 0.6);
-            border-radius: 8px;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
-        
-        .social-card:hover {
-            background-color: rgba(18, 18, 18, 0.9);
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg);
             transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0,255,157,0.8);
         }
-        
-        /* Footer */
+
+        /* SECTION */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--accent);
+            text-shadow: var(--glow);
+        }
+
+        /* ABOUT, WAHANA, GALLERY, TIKET, LOKASI, CONTACT → SAMA */
+        .about { background: var(--primary); clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%); padding: 150px 5%; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .wahana-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: var(--card); border-radius: 20px; overflow: hidden; backdrop-filter: blur(10px); border: 1px solid rgba(0,255,157,0.2); transition: 0.4s; box-shadow: var(--glow); }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 0 40px rgba(0,255,157,0.6); }
+        .swiper { width: 100%; padding: 2rem 0; }
+        .swiper-slide { border-radius: 15px; overflow: hidden; box-shadow: var(--glow); }
+        .swiper-slide img { width: 100%; height: 400px; object-fit: cover; }
+        table { width: 100%; max-width: 800px; margin: 0 auto; border-collapse: collapse; background: var(--card); border-radius: 15px; overflow: hidden; box-shadow: var(--glow); }
+        th, td { padding: 1.2rem; text-align: left; border-bottom: 1px solid rgba(0,255,157,0.2); }
+        th { background: rgba(0,255,157,0.2); color: var(--accent); font-weight: 600; }
+        .map-container { height: 500px; border-radius: 20px; overflow: hidden; box-shadow: var(--glow); margin-top: 2rem; }
+        iframe { width: 100%; height: 100%; border: 0; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center; }
+
         footer {
-            background-color: var(--secondary-dark);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            padding: 3rem;
+            background: var(--primary);
+            color: #888;
+            font-size: 0.9rem;
         }
-        
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0,255,157,0.5); }
+            to { text-shadow: 0 0 40px rgba(0,255,157,0.9); }
         }
-        
-        .modal-content {
-            background-color: var(--secondary-dark);
-            margin: 5% auto;
-            padding: 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            width: 90%;
-            max-width: 450px;
-            position: relative;
-            animation: modalSlideIn 0.3s ease;
-        }
-        
-        @keyframes modalSlideIn {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        
-        .modal-header {
-            background-color: rgba(0, 255, 255, 0.1);
-            padding: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px 12px 0 0;
-        }
-        
-        .form-input {
-            background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 12px;
-            border-radius: 6px;
-            width: 100%;
-            transition: all 0.3s ease;
-        }
-        
-        .form-input:focus {
-            outline: none;
-            border-color: var(--neon-cyan);
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-        
-        /* User Dropdown */
-        .user-dropdown {
-            position: relative;
-        }
-        
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 100%;
-            background-color: var(--secondary-dark);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            min-width: 200px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            z-index: 1001;
-        }
-        
-        .dropdown-menu.show {
-            display: block;
-        }
-        
-        /* Loading Spinner */
-        .spinner {
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top: 3px solid var(--neon-cyan);
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Animations */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        .float-animation {
-            animation: float 4s ease-in-out infinite;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(0, 255, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
-        }
-        
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-        
-        /* Video Controls */
-        .video-controls {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            z-index: 10;
-            display: flex;
-            gap: 10px;
-        }
-        
-        .video-control-btn {
-            background-color: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .video-control-btn:hover {
-            background-color: rgba(0, 255, 255, 0.2);
-            border-color: var(--neon-cyan);
-        }
-        
-        /* Responsive */
+
+        /* Mobile adjustments for gallery and other components */
         @media (max-width: 768px) {
-            .hero-section {
-                height: 80vh;
+            .hero h1 { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { 
+                display: flex; 
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 20, 40, 0.95);
+                padding: 5rem 2rem;
+                gap: 2rem;
+                transition: right 0.5s ease;
+                z-index: 1000;
+                backdrop-filter: blur(10px);
             }
+            .nav-links.active {
+                right: 0;
+            }
+            .burger {
+                display: flex;
+            }
+            nav { justify-content: space-between; }
             
-            .mode-card {
-                margin-bottom: 15px;
+            /* Mobile dropdown adjustments */
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                padding-left: 1rem;
+                margin-top: 0.5rem;
             }
-            
-            .video-controls {
-                bottom: 10px;
-                right: 10px;
+            .dropdown-menu a {
+                padding: 0.5rem 0;
             }
-            
-            .video-control-btn {
-                padding: 6px 10px;
-                font-size: 14px;
+            .dropdown-menu a:hover {
+                background: transparent;
+                padding-left: 1.5rem;
             }
+        }
+
+        /* Mobile adjustments for gallery and other components */
+        @media (max-width: 768px) {
+            .gallery-container { aspect-ratio: auto; height: 60vh; max-width: 100%; padding: 8px; }
+            .gallery-frame::before, .gallery-frame::after { width: 28px; height: 28px; }
+            .gallery-nav { width: 40px; height: 40px; font-size: 1.1rem; }
+            .gallery-prev { left: 8px; }
+            .gallery-next { right: 8px; }
+            .gallery-overlay { padding: 1rem; }
+            .gallery-title { font-size: 1.4rem; }
+            .gallery-desc { font-size: 0.95rem; max-width: 100%; }
+
+            /* make the character embed/card responsive */
+            #character-embed { padding: 0.6rem !important; border-radius: 10px; }
+            #character-embed .flex-1 { width: 100% !important; }
+            /* sidebar (Tailwind .w-44) to full width on mobile */
+            #character-embed .w-44 { width: 100% !important; }
+            /* info panel inside character module */
+            #character-embed #infoPanel { width: 100% !important; padding: 0.5rem 0 !important; }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 420px) {
+            .hero { height: auto; padding: 40px 5% 80px; }
+            .hero h1 { font-size: 2rem; }
+            .gallery-container { height: 50vh; }
+            .gallery-nav { width: 34px; height: 34px; }
+            .gallery-dot { width: 8px; height: 8px; }
         }
         
-        /* Performance optimization for video */
-        @media (prefers-reduced-motion: reduce) {
-            .hero-video,
-            .video-bg {
-                display: none;
-            }
-            
-            .hero-video-fallback {
-                z-index: -1;
-            }
-        }
+        /* === DNA STYLE - WAHANA SECTION === */
+.dna-filter-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding: 0 1rem;
+}
+
+.dna-tab {
+    background: rgba(26, 61, 46, 0.8);
+    border: 2px solid transparent;
+    color: var(--text);
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+    font-size: 0.95rem;
+}
+
+.dna-tab:hover, .dna-tab.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 25px rgba(0, 255, 157, 0.6);
+    transform: translateY(-3px);
+}
+
+.dna-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.dna-card {
+    perspective: 1000px;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--glow);
+    transition: transform 0.4s ease;
+}
+
+.dna-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.dna-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+}
+
+.dna-card:hover .dna-card-inner {
+    transform: rotateY(180deg);
+}
+
+.dna-card-front, .dna-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.dna-card-front {
+    transform: rotateY(0deg);
+}
+
+.dna-card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, rgba(26, 61, 46, 0.95), rgba(10, 20, 40, 0.95));
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text);
+    backdrop-filter: blur(10px);
+}
+
+.dna-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.dna-card:hover .dna-card-front img {
+    transform: scale(1.1);
+}
+
+.dna-card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 2rem 1.5rem 1.5rem;
+    color: white;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.dna-card:hover .dna-card-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.dna-card-overlay h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px rgba(0,255,157,0.8);
+}
+
+.dna-card-overlay p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.dna-card-back h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.dna-card-back p {
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.dna-card-back ul {
+    list-style: none;
+    text-align: center;
+}
+
+.dna-card-back ul li {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #a8f5d6;
+}
+
+.dna-card-back ul li::before {
+    content: "✓ ";
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .dna-card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .dna-tab {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    .dna-card {
+        height: 340px;
+    }
+}
+
+/* === CUSTOM CURSOR + LEAF TRAIL === */
+
+
+/* === GAMING STYLE GALLERY === */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px; /* slightly smaller for a tighter, more attractive frame */
+    margin: 0 auto;
+    aspect-ratio: 16/9;
+    background: var(--bg);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: 1s ease;
+    padding: 12px;
+}
+
+.gallery-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.gallery-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--glow),
+                inset 0 0 30px rgba(0,255,157,0.3);
+}
+
+.gallery-frame::before,
+.gallery-frame::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--accent);
+    z-index: 2;
+}
+
+.gallery-frame::before {
+    top: -2px;
+    left: -2px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.gallery-frame::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: 0;
+    border-top: 0;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(10,20,40,0.9));
+    color: var(--text);
+    transform: translateY(20%);
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+.gallery-slide.active .gallery-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.gallery-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    text-shadow: var(--glow);
+}
+
+.gallery-desc {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0,255,157,0.1);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.gallery-nav:hover {
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: var(--glow);
+}
+
+.gallery-prev { left: 20px; border-radius: 50% 0 0 50%; }
+.gallery-next { right: 20px; border-radius: 0 50% 50% 0; }
+
+.gallery-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.3);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.gallery-dot.active {
+    background: var(--accent);
+    box-shadow: var(--glow);
+}
+
+.leaf-cursor {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+}
+
+.leaf-cursor svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 157, 0.6));
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Trail Partikel Daun Kecil */
+.leaf-trail {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    animation: trailAnim 1.2s ease-out forwards;
+}
+
+.leaf-trail svg {
+    width: 100%;
+    height: 100%;
+    fill: #00ff9d;
+    filter: drop-shadow(0 0 6px rgba(0, 255, 157, 0.8));
+}
+
+@keyframes trailAnim {
+    0% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1) rotate(15deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8) rotate(30deg) translateY(-30px);
+    }
+}
+
+/* Efek hover interaktif pada elemen */
+a, button, .btn, .dna-tab, .card, .swiper-slide {
+    cursor: none !important;
+}
+
+a:hover, button:hover, .btn:hover, .dna-tab:hover, .card:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* --- PERBAIKAN MENU BURGER (TAMBAHKAN DI AKHIR) --- */
+
+/* Tampilkan burger hanya di mobile */
+@media (max-width: 768px) {
+    .burger {
+        display: flex !important;
+    }
+}
+
+/* Gaya untuk menu slide di mobile */
+@media (max-width: 768px) {
+    nav .nav-links {
+        display: flex !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important; /* Awalnya sembunyi di kanan */
+        width: 75% !important;
+        height: 100vh !important;
+        background: rgba(10, 20, 40, 0.98) !important;
+        backdrop-filter: blur(15px) !important;
+        padding: 5rem 2rem !important;
+        gap: 2.5rem !important;
+        transition: right 0.4s ease !important;
+        z-index: 999 !important;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Tampilkan menu saat kelas 'active' ada */
+    nav .nav-links.active {
+        right: 0% !important;
+    }
+
+    /* Pastikan navigasi utama tetap rapi */
+    nav {
+        justify-content: space-between !important;
+    }
+}
+
+/* Animasi burger menjadi 'X' */
+.burger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar py-4 px-6">
-        <div class="container mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-10">
-                <a href="index.html" class="text-2xl font-bold neon-cyan">S4 LEAGUE</a>
-                <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="nav-link active">Beranda</a>
-                    <a href="game-info.html" class="nav-link">Game Info</a>
-                    <a href="berita.html" class="nav-link">Berita</a>
-                    <a href="media.html" class="nav-link">Media</a>
-                    <a href="komunitas.html" class="nav-link">Komunitas</a>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Mata Air Ciburial</div>
+        <div class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#about">Tentang</a>
+            <a href="#wahana">Wahana</a>
+            <a href="#gallery">Galeri</a>
+            <a href="#tiket">Tiket</a>
+            <a href="#lokasi">Lokasi</a>
+            <a href="interactifmap.html">Denah Lokasi</a>
+            <div class="dropdown">
+                <div class="dropdown-toggle">Reservasi</div>
+                <div class="dropdown-menu">
+                    <a href="reservasi.html">Camping</a>
+                    <a href="resAcara.html">Acara</a>
                 </div>
             </div>
-            <div class="flex items-center space-x-4">
-                <!-- Login/Register Buttons (shown when not logged in) -->
-                <div id="auth-buttons" class="flex items-center space-x-4">
-                    <button onclick="openModal('login')" class="text-gray-300 hover:text-cyan-400 transition">Masuk</button>
-                    <button onclick="openModal('register')" class="btn-primary pulse-animation">Daftar</button>
-                </div>
-                
-                <!-- User Menu (shown when logged in) -->
-                <div id="user-menu" class="hidden user-dropdown">
-                    <button onclick="toggleDropdown()" class="flex items-center space-x-2 hover:text-cyan-400 transition">
-                        <img id="user-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-8 h-8 rounded-full">
-                        <span id="username" class="font-medium">Username</span>
-                        <i class="fas fa-chevron-down text-xs"></i>
-                    </button>
-                    <div id="dropdown" class="dropdown-menu">
-                        <a href="./profile.html" class="block px-4 py-3 hover:bg-gray-800 transition">
-                            <i class="fas fa-user mr-2"></i> Profil
-                        </a>
-                        <a href="#" onclick="openChangePasswordModal()" class="block px-4 py-3 hover:bg-gray-800 transition">
-                            <i class="fas fa-key mr-2"></i> Ubah Password
-                        </a>
-                        <a href="#" class="block px-4 py-3 hover:bg-gray-800 transition">
-                            <i class="fas fa-cog mr-2"></i> Pengaturan
-                        </a>
-                        <hr class="border-gray-700">
-                        <a href="#" onclick="logout()" class="block px-4 py-3 hover:bg-gray-800 transition text-red-400">
-                            <i class="fas fa-sign-out-alt mr-2"></i> Keluar
-                        </a>
-                    </div>
-                </div>
-                
-                <button onclick="toggleMobileMenu()" class="md:hidden text-white">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
+        </div>
+        <!-- Burger Menu -->
+        <div class="burger">
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
     </nav>
 
-    <!-- Debug overlay removed -->
+    <!-- HERO WITH VIDEO -->
+    <section id="home" class="hero">
+        <!-- VIDEO BACKGROUND -->
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1506905925346-5006b887c7c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80">
+            <source src="High Quality Stock Video Footage - Motion Array.mp4" type="video/mp4">
+            <!-- Fallback jika video gagal -->
+            Your browser does not support video.
+        </video>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
-    <div id="mobileMenu" class="mobile-menu">
-        <div class="p-6">
-            <div class="flex flex-col space-y-4">
-                <a href="index.html" class="nav-link text-lg py-2">Beranda</a>
-                <a href="game-info.html" class="nav-link text-lg py-2">Game Info</a>
-                <a href="berita.html" class="nav-link text-lg py-2">Berita</a>
-                <a href="media.html" class="nav-link text-lg py-2">Media</a>
-                <a href="komunitas.html" class="nav-link text-lg py-2">Komunitas</a>
-                <hr class="border-gray-700 my-4">
-                <button onclick="openModal('login')" class="text-left text-gray-300 hover:text-cyan-400 transition py-2">Masuk</button>
-                <button onclick="openModal('register')" class="btn-primary w-full">Daftar</button>
+        <!-- CONTENT -->
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Taman Wisata Mata Air Ciburial</h1>
+            <p>Dikelilingi oleh hamparan hijau perkebunan teh dan panorama Gunung Gede Pangrango, mata air ini memiliki air yang jernih dan segar</p>
+            <a href="#wahana" class="btn">Mulai Petualangan</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-text" data-aos="fade-right">
+                <h2 class="section-title">Wisata Alam Terbuka</h2>
+                <p>Selain Mata Air Ciburial, Camping Ground Puncak Bogor juga menawarkan berbagai fasilitas dan aktivitas outdoor.</p>
+                <p>Fasilitas: Mulai dari area camping, glamping, campervan, trek offroad, Arena Paintball, hingga panahan. Tempat ini cocok untuk event seperti gathering, konser musik, dan camping. Fasilitas umum yang tersedia seperti front office, restoran, kafe, mushola, kamar mandi, toilet, parkir motor dan minibus, serta Wi-Fi, semua telah disiapkan untuk kenyamanan pengunjung.</p>
             </div>
-        </div>
-    </div>
-
-    <!-- Hero Section with Custom Video Background -->
-    <section class="hero-section">
-        <div class="hero-video-container">
-            <video class="hero-video" id="heroVideo" autoplay muted loop playsinline>
-                <source src="https://ciburialmataair-pixel.github.io/website/s4.mp4" type="video/mp4">
-                <!-- Fallback for browsers that don't support video -->
-                <div class="hero-video-fallback"></div>
-            </video>
-        </div>
-        <div class="hero-overlay"></div>
-        
-        <!-- Video Controls -->
-        <div class="video-controls">
-            <button class="video-control-btn" onclick="toggleVideo()" id="videoToggleBtn">
-                <i class="fas fa-pause" id="videoToggleIcon"></i>
-            </button>
-            <button class="video-control-btn" onclick="toggleMute()" id="muteToggleBtn">
-                <i class="fas fa-volume-mute" id="muteToggleIcon"></i>
-            </button>
-        </div>
-        
-        <div class="hero-content">
-            <h1 class="text-5xl md:text-7xl font-black mb-4 float-animation">
-                <span class="neon-cyan">S4</span> <span class="neon-magenta">LEAGUE</span>
-            </h1>
-            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Your Style, Your Rules, Your League.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <button class="btn-primary">MAIN SEKARANG</button>
-                <button class="btn-secondary">UNDUH</button>
+            <div class="about-img" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1519904981064-b0cf38dc0ac8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mata Air Ciburial"/>
             </div>
         </div>
     </section>
 
-    <!-- News & Events Section with Video Background -->
-    <section class="py-20 px-6 video-bg-section">
-        <div class="video-bg-container">
-            <video class="video-bg" autoplay muted loop playsinline>
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-grid-with-blue-and-pink-neon-lights-39890-large.mp4" type="video/mp4">
-            </video>
-            <div class="video-bg-overlay"></div>
+        <!-- WAHANA -->
+        <section id="wahana" style="padding: 100px 5%; background: var(--primary);">
+        <h2 class="section-title" data-aos="fade-up" style="margin-bottom: 2rem;">Wahana & Aktivitas</h2>
+
+        <!-- Character module will be loaded here from character.html -->
+        <div id="character-embed" class="card" style="padding:1rem; border-radius:12px; max-width:1200px; margin:0 auto;">
+                <p style="text-align:center; padding:2rem; color:var(--text);">Memuat modul karakter…</p>
         </div>
-        
-        <div class="container mx-auto video-bg-content">
-            <div class="flex justify-between items-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold">Berita Terkini & Event</h2>
-                <a href="berita.html" class="text-cyan-400 hover:underline">Lihat Semua <i class="fas fa-arrow-right ml-2"></i></a>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- News Card 1 -->
-                <div class="news-card rounded-lg p-5">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="text-xs px-2 py-1 bg-cyan-900 text-cyan-400 rounded">PATCH NOTES</span>
-                        <span class="text-xs text-gray-400">15 Mei 2023</span>
+
+    <!-- GALLERY -->
+    <section id="gallery" style="background:var(--primary);">
+        <h2 class="section-title" data-aos="fade-up">Galeri Keindahan</h2>
+        <div class="gallery-container" data-aos="fade-up">
+            <div class="gallery-slide active">
+                <div class="gallery-frame">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Mata Air Ciburial" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Mata Air Alami</h3>
+                        <p class="gallery-desc">Sumber mata air jernih yang mengalir dari pegunungan, menciptakan kesegaran alami yang menyegarkan</p>
                     </div>
-                    <h3 class="text-lg font-bold mb-2">Update Season 7: Neon Revolution</h3>
-                    <p class="text-gray-300 text-sm mb-4">Senjata baru, map baru, dan event terbaru telah hadir di S4 League!</p>
-                    <a href="berita-detail.html" class="text-cyan-400 text-sm font-medium hover:underline">Baca Selengkapnya</a>
-                </div>
-                
-                <!-- News Card 2 -->
-                <div class="news-card rounded-lg p-5">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="text-xs px-2 py-1 bg-purple-900 text-purple-400 rounded">EVENT</span>
-                        <span class="text-xs text-gray-400">10 Mei 2023</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Double AP & PEN Weekend</h3>
-                    <p class="text-gray-300 text-sm mb-4">Dapatkan double AP dan PEN semua mode game akhir pekan ini!</p>
-                    <a href="berita-detail.html" class="text-cyan-400 text-sm font-medium hover:underline">Baca Selengkapnya</a>
-                </div>
-                
-                <!-- News Card 3 -->
-                <div class="news-card rounded-lg p-5">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="text-xs px-2 py-1 bg-pink-900 text-pink-400 rounded">KOLABORASI</span>
-                        <span class="text-xs text-gray-400">5 Mei 2023</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">Kolaborasi dengan Cyberpunk 2077</h3>
-                    <p class="text-gray-300 text-sm mb-4">Kostum eksklusif dari dunia Cyberpunk 2077 sekarang tersedia!</p>
-                    <a href="berita-detail.html" class="text-cyan-400 text-sm font-medium hover:underline">Baca Selengkapnya</a>
-                </div>
-                
-                <!-- News Card 4 -->
-                <div class="news-card rounded-lg p-5">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="text-xs px-2 py-1 bg-yellow-900 text-yellow-400 rounded">TURNAMEN</span>
-                        <span class="text-xs text-gray-400">1 Mei 2023</span>
-                    </div>
-                    <h3 class="text-lg font-bold mb-2">S4 League Championship 2023</h3>
-                    <p class="text-gray-300 text-sm mb-4">Pendaftaran turnamen tahunan telah dibuka! Total hadiah 100 juta rupiah!</p>
-                    <a href="berita-detail.html" class="text-cyan-400 text-sm font-medium hover:underline">Baca Selengkapnya</a>
                 </div>
             </div>
+            <div class="gallery-slide">
+                <div class="gallery-frame">
+                    <img src="https://images.unsplash.com/photo-1506197061615-13a8c65e5f2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Sunrise di Ciburial" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Panorama Pagi</h3>
+                        <p class="gallery-desc">Nikmati keindahan matahari terbit dengan latar belakang pegunungan yang megah</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-slide">
+                <div class="gallery-frame">
+                    <img src="https://images.unsplash.com/photo-1519905924830-5c2d439c49c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Area Camping" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Area Camping</h3>
+                        <p class="gallery-desc">Tempat camping dengan pemandangan alam yang sempurna untuk petualangan outdoor Anda</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-slide">
+                <div class="gallery-frame">
+                    <img src="https://images.unsplash.com/photo-1504280390510-d1b21d0c6df5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Glamping" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Glamping Experience</h3>
+                        <p class="gallery-desc">Fasilitas glamping modern dengan kenyamanan hotel di tengah alam terbuka</p>
+                    </div>
+                </div>
+            </div>
+            <button class="gallery-nav gallery-prev">❮</button>
+            <button class="gallery-nav gallery-next">❯</button>
+            <div class="gallery-dots"></div>
         </div>
     </section>
-
-    <!-- Game Modes Section -->
-    <section class="py-20 px-6 bg-gradient-to-b from-transparent to-gray-900">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Mode Game</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Mode Card 1 -->
-                <div class="mode-card active">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800" alt="Touchdown" class="w-full h-48 object-cover">
-                        <div class="absolute top-4 right-4 bg-cyan-500 text-black px-3 py-1 rounded-full text-sm font-bold">POPULER</div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-3 neon-cyan">Touchdown</h3>
-                        <p class="text-gray-300 mb-4">Bawa bola ke area lawan dan cetak touchdown! Mode tim yang membutuhkan strategi dan kerjasama.</p>
-                        <a href="game-info.html#touchdown" class="btn-secondary w-full inline-block text-center">Pelajari Lebih Lanjut</a>
-                    </div>
-                </div>
-                
-                <!-- Mode Card 2 -->
-                <div class="mode-card">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800" alt="Deathmatch" class="w-full h-48 object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-3 neon-magenta">Deathmatch</h3>
-                        <p class="text-gray-300 mb-4">Eliminasi lawan sebanyak mungkin! Mode bebas yang menguji kemampuan menembak dan refleksmu.</p>
-                        <a href="game-info.html#deathmatch" class="btn-secondary w-full inline-block text-center">Pelajari Lebih Lanjut</a>
-                    </div>
-                </div>
-                
-                <!-- Mode Card 3 -->
-                <div class="mode-card">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800" alt="Chaser" class="w-full h-48 object-cover">
-                        <div class="absolute top-4 right-4 bg-purple-500 text-black px-3 py-1 rounded-full text-sm font-bold">BARU</div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-3 neon-purple">Chaser</h3>
-                        <p class="text-gray-300 mb-4">Satu pemain menjadi Chaser dengan kekuatan super, yang lain harus bekerja sama untuk mengalahkannya!</p>
-                        <a href="game-info.html#chaser" class="btn-secondary w-full inline-block text-center">Pelajari Lebih Lanjut</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Community Section with Video Background -->
-    <section class="py-20 px-6 video-bg-section">
-        <div class="video-bg-container">
-            <video class="video-bg" autoplay muted loop playsinline>
-                <source src="https://assets.mixkit.co/videos/preview/mixkit-neon-lights-and-digital-grid-39888-large.mp4" type="video/mp4">
-            </video>
-            <div class="video-bg-overlay"></div>
-        </div>
-        
-        <div class="container mx-auto video-bg-content">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Komunitas Highlight</h2>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Social Feed -->
-                <div class="social-card lg:col-span-2">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-bold">Update Terbaru dari Komunitas</h3>
-                        <div class="flex space-x-3">
-                            <a href="https://twitter.com" target="_blank" class="text-cyan-400 hover:text-cyan-300"><i class="fab fa-twitter text-xl"></i></a>
-                            <a href="https://instagram.com" target="_blank" class="text-pink-500 hover:text-pink-400"><i class="fab fa-instagram text-xl"></i></a>
-                            <a href="https://facebook.com" target="_blank" class="text-blue-500 hover:text-blue-400"><i class="fab fa-facebook text-xl"></i></a>
-                            <a href="https://discord.com" target="_blank" class="text-purple-500 hover:text-purple-400"><i class="fab fa-discord text-xl"></i></a>
-                        </div>
-                    </div>
-                    
-                    <div class="space-y-4">
-                        <!-- Tweet 1 -->
-                        <div class="bg-gray-800 p-4 rounded-lg">
-                            <div class="flex items-start">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-10 h-10 rounded-full mr-3">
-                                <div>
-                                    <div class="flex items-center">
-                                        <span class="font-bold">StylerPro</span>
-                                        <span class="text-gray-400 text-sm ml-2">@stylerpro · 2h</span>
-                                    </div>
-                                    <p class="mt-2">Baru saja mencapai rank Master di Touchdown! Gaya bermain cepat dan akurasi adalah kuncinya! #S4League</p>
-                                    <div class="flex mt-3 text-gray-400">
-                                        <button class="mr-4 hover:text-cyan-400"><i class="far fa-comment"></i> 24</button>
-                                        <button class="mr-4 hover:text-green-400"><i class="fas fa-retweet"></i> 56</button>
-                                        <button class="hover:text-red-400"><i class="far fa-heart"></i> 128</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Tweet 2 -->
-                        <div class="bg-gray-800 p-4 rounded-lg">
-                            <div class="flex items-start">
-                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-10 h-10 rounded-full mr-3">
-                                <div>
-                                    <div class="flex items-center">
-                                        <span class="font-bold">NeonGamer</span>
-                                        <span class="text-gray-400 text-sm ml-2">@neongamer · 5h</span>
-                                    </div>
-                                    <p class="mt-2">Kostum baru dari kolaborasi Cyberpunk 2077 keren banget! Desainnya sangat futuristik dan cocok dengan tema S4 League. Kalian sudah coba?</p>
-                                    <div class="flex mt-3 text-gray-400">
-                                        <button class="mr-4 hover:text-cyan-400"><i class="far fa-comment"></i> 42</button>
-                                        <button class="mr-4 hover:text-green-400"><i class="fas fa-retweet"></i> 89</button>
-                                        <button class="hover:text-red-400"><i class="far fa-heart"></i> 210</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Clan of the Month (populated from API) -->
-                <div id="clanOfMonth" class="social-card">
-                    <h3 class="text-xl font-bold mb-6">Clan of the Month</h3>
-                    <div class="text-center mb-6">
-                        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-cyan-500">
-                            <img id="clanLogoImg" src="https://images.unsplash.com/photo-1554080351-a76ca4bcf889?auto=format&fit=crop&w=800" alt="Clan Logo" class="w-full h-full object-cover">
-                        </div>
-                        <h4 id="clanName" class="text-2xl font-bold neon-cyan">-</h4>
-                        <p id="clanRank" class="text-gray-400 mt-2">Rank: -</p>
-                    </div>
-                    <p id="clanDesc" class="text-gray-300 mb-6">Memuat data clan...</p>
-                    <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="bg-gray-800 p-3 rounded text-center">
-                            <p id="clanWinRate" class="text-2xl font-bold text-cyan-400">-</p>
-                            <p class="text-sm text-gray-400">Win Rate</p>
-                        </div>
-                        <div class="bg-gray-800 p-3 rounded text-center">
-                            <p id="clanMembers" class="text-2xl font-bold text-purple-400">-</p>
-                            <p class="text-sm text-gray-400">Members</p>
-                        </div>
-                    </div>
-                    <a id="clanProfileLink" href="komunitas.html" class="btn-secondary w-full inline-block text-center">Lihat Profil Clan</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Streamer Section -->
-    <section class="py-20 px-6 bg-gradient-to-b from-gray-900 to-black">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">S4 League Streamers</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Streamer 1 -->
-                <div class="game-card overflow-hidden">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800" alt="Streamer" class="w-full h-48 object-cover">
-                        <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center">
-                            <span class="w-2 h-2 bg-white rounded-full mr-2"></span> LIVE
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <div class="flex items-center mb-3">
-                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Streamer" class="w-10 h-10 rounded-full mr-3">
-                            <div>
-                                <h4 class="font-bold">ProGamer123</h4>
-                                <p class="text-sm text-gray-400">Touchdown Ranked</p>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span><i class="fas fa-eye mr-1"></i> 12.5K</span>
-                            <span><i class="fas fa-gamepad mr-1"></i> S4 League</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Streamer 2 -->
-                <div class="game-card overflow-hidden">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800" alt="Streamer" class="w-full h-48 object-cover">
-                        <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center">
-                            <span class="w-2 h-2 bg-white rounded-full mr-2"></span> LIVE
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <div class="flex items-center mb-3">
-                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Streamer" class="w-10 h-10 rounded-full mr-3">
-                            <div>
-                                <h4 class="font-bold">StylishQueen</h4>
-                                <p class="text-sm text-gray-400">Chaser Mode Fun</p>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span><i class="fas fa-eye mr-1"></i> 8.2K</span>
-                            <span><i class="fas fa-gamepad mr-1"></i> S4 League</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Streamer 3 -->
-                <div class="game-card overflow-hidden">
-                    <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800" alt="Streamer" class="w-full h-48 object-cover">
-                        <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center">
-                            <span class="w-2 h-2 bg-white rounded-full mr-2"></span> LIVE
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <div class="flex items-center mb-3">
-                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Streamer" class="w-10 h-10 rounded-full mr-3">
-                            <div>
-                                <h4 class="font-bold">TacticalShooter</h4>
-                                <p class="text-sm text-gray-400">Deathmatch Pro Tips</p>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span><i class="fas fa-eye mr-1"></i> 5.7K</span>
-                            <span><i class="fas fa-gamepad mr-1"></i> S4 League</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mt-10">
-                <a href="komunitas.html" class="btn-secondary">Lihat Semua Streamer</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 px-6">
-        <div class="container mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <h3 class="text-2xl font-bold neon-cyan mb-4">S4 LEAGUE</h3>
-                    <p class="text-gray-400">Style Over Substance, Substance Over All.</p>
-                    <div class="flex space-x-4 mt-4">
-                        <a href="https://facebook.com" target="_blank" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-facebook text-xl"></i></a>
-                        <a href="https://twitter.com" target="_blank" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-twitter text-xl"></i></a>
-                        <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-instagram text-xl"></i></a>
-                        <a href="https://youtube.com" target="_blank" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-youtube text-xl"></i></a>
-                        <a href="https://discord.com" target="_blank" class="text-gray-400 hover:text-cyan-400"><i class="fab fa-discord text-xl"></i></a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">Game</h4>
-                    <ul class="space-y-2">
-                        <li><a href="index.html" class="text-gray-400 hover:text-cyan-400">Beranda</a></li>
-                        <li><a href="game-info.html" class="text-gray-400 hover:text-cyan-400">Game Info</a></li>
-                        <li><a href="game-info.html#modes" class="text-gray-400 hover:text-cyan-400">Mode Game</a></li>
-                        <li><a href="game-info.html#characters" class="text-gray-400 hover:text-cyan-400">Karakter</a></li>
-                        <li><a href="game-info.html#weapons" class="text-gray-400 hover:text-cyan-400">Senjata</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">Komunitas</h4>
-                    <ul class="space-y-2">
-                        <li><a href="komunitas.html#forum" class="text-gray-400 hover:text-cyan-400">Forum</a></li>
-                        <li><a href="komunitas.html#discord" class="text-gray-400 hover:text-cyan-400">Discord</a></li>
-                        <li><a href="komunitas.html#support" class="text-gray-400 hover:text-cyan-400">Support</a></li>
-                        <li><a href="komunitas.html#esports" class="text-gray-400 hover:text-cyan-400">Esports</a></li>
-                        <li><a href="komunitas.html#leaderboard" class="text-gray-400 hover:text-cyan-400">Leaderboard</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
-                    <p class="text-gray-400 mb-4">Dapatkan update terbaru langsung di inboxmu!</p>
-                    <form class="flex" onsubmit="handleNewsletter(event)">
-                        <input type="email" placeholder="Email kamu" class="bg-gray-800 text-white px-4 py-2 rounded-l w-full focus:outline-none focus:ring-2 focus:ring-cyan-500" required>
-                        <button type="submit" class="bg-cyan-500 text-black px-4 py-2 rounded-r font-bold hover:bg-cyan-400 transition">Subscribe</button>
-                    </form>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 mt-12 pt-6 text-center text-gray-500">
-                <p>&copy; 2023 S4 League. All rights reserved. | <a href="#" class="hover:text-cyan-400">Privacy Policy</a> | <a href="#" class="hover:text-cyan-400">Terms of Service</a></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="text-2xl font-bold neon-cyan">Masuk ke Akun</h2>
-                <button onclick="closeModal('login')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <form id="loginForm" onsubmit="handleLogin(event)">
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium mb-2">Username</label>
-                        <input type="text" id="loginUsername" class="form-input" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-sm font-medium mb-2">Password</label>
-                        <input type="password" id="loginPassword" class="form-input" required>
-                    </div>
-                    <div class="flex items-center justify-between mb-6">
-                        <label class="flex items-center">
-                            <input type="checkbox" class="mr-2">
-                            <span class="text-sm">Ingat saya</span>
-                        </label>
-                        <a href="#" class="text-sm text-cyan-400 hover:underline">Lupa password?</a>
-                    </div>
-                    <button type="submit" id="loginBtn" class="btn-primary w-full mb-4 flex items-center justify-center">
-                        <span id="loginBtnText">Masuk</span>
-                        <div id="loginSpinner" class="spinner ml-2 hidden"></div>
-                    </button>
-                    <p class="text-center text-sm text-gray-400">
-                        Belum punya akun? <a href="#" onclick="switchModal('register')" class="text-cyan-400 hover:underline">Daftar sekarang</a>
-                    </p>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Register Modal -->
-    <div id="registerModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="text-2xl font-bold neon-cyan">Buat Akun Baru</h2>
-                <button onclick="closeModal('register')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <form id="registerForm" onsubmit="handleRegister(event)">
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium mb-2">Username</label>
-                        <input type="text" id="registerUsername" class="form-input" required>
-                    </div>
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium mb-2">Password</label>
-                        <input type="password" id="registerPassword" class="form-input" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-sm font-medium mb-2">Konfirmasi Password</label>
-                        <input type="password" id="registerConfirmPassword" class="form-input" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="flex items-center">
-                            <input type="checkbox" class="mr-2" required>
-                            <span class="text-sm">Saya setuju dengan <a href="#" class="text-cyan-400 hover:underline">Terms of Service</a> dan <a href="#" class="text-cyan-400 hover:underline">Privacy Policy</a></span>
-                        </label>
-                    </div>
-                    <button type="submit" id="registerBtn" class="btn-primary w-full mb-4 flex items-center justify-center">
-                        <span id="registerBtnText">Daftar</span>
-                        <div id="registerSpinner" class="spinner ml-2 hidden"></div>
-                    </button>
-                    <p class="text-center text-sm text-gray-400">
-                        Sudah punya akun? <a href="#" onclick="switchModal('login')" class="text-cyan-400 hover:underline">Masuk</a>
-                    </p>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- JavaScript -->
     <script>
-        // API Configuration
-        // Compute API base dynamically so site works at root or in a subfolder.
-        // Falls back to './api' on error.
-        const API_BASE_URL = (function(){
-            try {
-                const origin = window.location.origin;
-                const path = window.location.pathname || '/';
-                // Remove filename (if any) to get directory
-                const dir = path.endsWith('/') ? path.slice(0, -1) : path;
-                const trimmed = dir.replace(/\/[^\/]*$/, '');
-                // If trimmed is empty string, we are at site root
-                return origin + (trimmed === '' ? '' : trimmed) + '/api';
-            } catch (e) {
-                return './api';
-            }
-        })();
+        // Gallery Navigation
+        const slides = document.querySelectorAll('.gallery-slide');
+        const prev = document.querySelector('.gallery-prev');
+        const next = document.querySelector('.gallery-next');
+        const dots = document.querySelector('.gallery-dots');
+        let currentSlide = 0;
 
-        // Small helper to decode JWT payload (no verification)
-        function decodeJwtPayload(token) {
-            if (!token) return null;
-            try {
-                const parts = token.split('.');
-                if (parts.length < 2) return null;
-                const payload = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-                const json = decodeURIComponent(atob(payload).split('').map(function(c) {
-                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-                }).join(''));
-                return JSON.parse(json);
-            } catch (e) {
-                return null;
-            }
-        }
-
-        // Cookie helpers: used as a fallback persistence if localStorage is cleared
-        function setCookie(name, value, days) {
-            try {
-                let expires = '';
-                if (typeof days === 'number') {
-                    const date = new Date();
-                    date.setTime(date.getTime() + (days*24*60*60*1000));
-                    expires = '; expires=' + date.toUTCString();
-                }
-                document.cookie = name + '=' + encodeURIComponent(value || '') + expires + '; path=/';
-            } catch (e) {}
-        }
-
-        function getCookie(name) {
-            try {
-                const v = document.cookie.match('(^|;)\s*' + name + '\s*=\s*([^;]+)');
-                return v ? decodeURIComponent(v.pop()) : null;
-            } catch (e) { return null; }
-        }
-
-        function clearCookie(name) {
-            setCookie(name, '', -1);
-        }
-
-        // Check if user is logged in and hydrate user data (keeps login after refresh)
-        window.onload = async function() {
-            let token = localStorage.getItem('s4_token');
-            const userRaw = localStorage.getItem('s4_user');
-            let user = null;
-
-            // If localStorage token missing but cookie exists (fallback), restore it
-            if (!token) {
-                const ck = getCookie('s4_token');
-                if (ck) {
-                    try { localStorage.setItem('s4_token', ck); } catch (e) {}
-                    token = ck;
-                }
-            }
-
-            if (userRaw) {
-                try {
-                    user = JSON.parse(userRaw);
-                } catch (e) {
-                    console.warn('Failed to parse stored user JSON:', e);
-                    user = null;
-                    localStorage.removeItem('s4_user');
-                }
-            }
-
-            // If token exists but we don't have a full user object, try to fetch it in background
-            if (token) {
-                if (user && user.username) {
-                    // We have a user — show menu immediately
-                    showUserMenu(user);
-                } else {
-                    // Try to fetch authoritative user info, but don't block UI
-                    fetchUserFromApi(token).then(fetched => {
-                        if (fetched && fetched.username) {
-                            try { localStorage.setItem('s4_user', JSON.stringify(fetched)); } catch (e) {}
-                            showUserMenu(fetched);
-                        }
-                    }).catch(()=>{});
-
-                    // If we have any partial info in localStorage, or can decode token, show optimistic UI
-                    let optimistic = user;
-                    if (!optimistic) {
-                        const payload = decodeJwtPayload(token);
-                        if (payload) {
-                            optimistic = { username: payload.username || payload.name || payload.sub || 'Akun' };
-                        }
-                    }
-                    if (optimistic && optimistic.username) {
-                        showUserMenu(optimistic);
-                    }
-                }
-            } else {
-                // No token — ensure storage is clean
-                localStorage.removeItem('s4_user');
-                localStorage.removeItem('s4_token');
-            }
-
-            // Set active nav link based on current page
-            setActiveNavLink();
-
-            // Initialize video
-            initializeVideo();
-            // Populate Clan of the Month (real-time)
-            if (typeof fetchAndRenderClanOfMonth === 'function') fetchAndRenderClanOfMonth();
-        };
-
-        // Initialize video controls
-        function initializeVideo() {
-            const video = document.getElementById('heroVideo');
-            if (video) {
-                // Ensure video plays
-                video.play().catch(e => {
-                    console.log('Video autoplay failed:', e);
-                });
-                
-                // Handle video loading
-                video.addEventListener('loadeddata', function() {
-                    console.log('Video loaded successfully');
-                });
-                
-                video.addEventListener('error', function() {
-                    console.log('Video loading error');
-                    // Show fallback
-                    const fallback = document.querySelector('.hero-video-fallback');
-                    if (fallback) {
-                        fallback.style.display = 'block';
-                    }
-                });
-            }
-        }
-
-        // Set active navigation link
-        function setActiveNavLink() {
-            const currentPath = window.location.pathname;
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            navLinks.forEach(link => {
-                const linkPath = link.getAttribute('href');
-                if (currentPath.includes(linkPath) || 
-                    (currentPath.endsWith('/') && linkPath === 'index.html')) {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        // Video control functions
-        function toggleVideo() {
-            const video = document.getElementById('heroVideo');
-            const icon = document.getElementById('videoToggleIcon');
-            
-            if (video.paused) {
-                video.play();
-                icon.classList.remove('fa-play');
-                icon.classList.add('fa-pause');
-            } else {
-                video.pause();
-                icon.classList.remove('fa-pause');
-                icon.classList.add('fa-play');
-            }
-        }
-
-        function toggleMute() {
-            const video = document.getElementById('heroVideo');
-            const icon = document.getElementById('muteToggleIcon');
-            
-            if (video.muted) {
-                video.muted = false;
-                icon.classList.remove('fa-volume-mute');
-                icon.classList.add('fa-volume-up');
-            } else {
-                video.muted = true;
-                icon.classList.remove('fa-volume-up');
-                icon.classList.add('fa-volume-mute');
-            }
-        }
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar');
-            if (!navbar) return;
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+        // Create dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `gallery-dot ${i === 0 ? 'active' : ''}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dots.appendChild(dot);
         });
 
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
-            
-            mobileMenu.classList.toggle('active');
-            mobileMenuOverlay.classList.toggle('active');
+        function updateSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.gallery-dot').forEach(d => d.classList.remove('active'));
+            slides[index].classList.add('active');
+            document.querySelectorAll('.gallery-dot')[index].classList.add('active');
         }
 
-        // Mode card interaction
-        const modeCards = document.querySelectorAll('.mode-card');
-        modeCards.forEach(card => {
-            card.addEventListener('click', function() {
-                modeCards.forEach(c => c.classList.remove('active'));
-                this.classList.add('active');
-            });
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide(currentSlide);
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide(currentSlide);
+        }
+
+        prev.addEventListener('click', prevSlide);
+        next.addEventListener('click', nextSlide);
+
+        // Auto advance slides
+        setInterval(nextSlide, 5000);
+    </script>
+
+    <!-- TIKET -->
+    <section id="tiket" class="tiket">
+        <h2 class="section-title" data-aos="fade-up">Harga Tiket Masuk</h2>
+        <table data-aos="fade-up">
+            <tr><th>Kategori</th><th>Harga</th></tr>
+            <tr><td>Tiket Masuk Reguler</td><td>Rp 15.000</td></tr>
+            <tr><td>Tiket Masuk Asing</td><td>Rp 25.000</td></tr>
+            <tr><td>Parkir Motor</td><td>Rp 5.000</td></tr>
+            <tr><td>Parkir Mobil</td><td>Rp 10.000</td></tr>
+            <tr><td>Parkir Elf</td><td>Rp 20.000</td></tr>
+            <tr><td>Parkir Bus</td><td>Rp 50.000</td></tr>
+        </table>
+    </section>
+
+    <!-- LOKASI -->
+    <section id="lokasi">
+        <h2 class="section-title" data-aos="fade-up">Lokasi & Peta</h2>
+        <div class="map-container" data-aos="fade-up">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1981.2789914844368!2d106.97313539340013!3d-6.701534677382144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69b7465f4cf001%3A0xb5ecf3352dd3bb86!2sTaman%20wisata%20mata%20air%20ciburial!5e0!3m2!1sid!2sid!4v1761716323633!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background:var(--primary);">
+        <h2 class="section-title" data-aos="fade-up">Untuk Reservasi Hubungi Kami di :</h2>
+        <div class="contact-grid">
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
+                <p>Alamat</p>
+                <h3>Lokasi</h3>
+                <p>Jl. Raya Puncak No.km. 86, Tugu Sel., Kec. Cisarua, Kabupaten Bogor, Jawa Barat 16750</p>
+            </div>
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
+                <p>Telepon</p>
+                <h3>Amar</h3>
+                <p>+62 812-9511-1107</p>
+                <h3>Shinta</h3>
+                <p>+62 819-9929-7101</p>
+            </div>
+            <div class="contact-item" data-aos="fade-up" data-aos-delay="300">
+                <p>Chat</p>
+                <h3>WhatsApp</h3>
+                <p><a href="https://wa.me/6281295111107" target="_blank">Chat Dengan Amar</a></p>
+                <p><a href="https://wa.me/6281999297101" target="_blank">Chat Dengan Shinta</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Taman Wisata Mata Air Ciburial. Dibuat dengan cinta untuk pecinta alam.</p>
+    </footer>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: { delay: 3000 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            effect: 'fade',
+            speed: 1000
         });
 
-        // Modal functions
-        function openModal(type) {
-            const modal = document.getElementById(type + 'Modal');
-            modal.style.display = 'block';
-        }
-
-        function closeModal(type) {
-            const modal = document.getElementById(type + 'Modal');
-            modal.style.display = 'none';
-        }
-
-        function switchModal(type) {
-            closeModal(type === 'login' ? 'register' : 'login');
-            openModal(type);
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.style.display = 'none';
-            }
-        }
-
-        // Handle login
-        async function handleLogin(event) {
-            event.preventDefault();
-            
-            const username = document.getElementById('loginUsername').value;
-            const password = document.getElementById('loginPassword').value;
-            const loginBtn = document.getElementById('loginBtn');
-            const loginBtnText = document.getElementById('loginBtnText');
-            const loginSpinner = document.getElementById('loginSpinner');
-            
-            // Show loading state
-            loginBtn.disabled = true;
-            loginBtnText.textContent = 'Memproses...';
-            loginSpinner.classList.remove('hidden');
-            
-            try {
-                const response = await fetch(`${API_BASE_URL}/login.php`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ username, password })
-                });
-
-                // Log basic network info
-                console.debug('Login request done:', { url: `${API_BASE_URL}/login.php`, status: response.status, ok: response.ok });
-
-                // Try to parse JSON safely; if parsing fails, capture raw text for debugging
-                let data = null;
-                try {
-                    data = await response.json();
-                } catch (jsonErr) {
-                    const rawText = await response.text();
-                    console.warn('Login: response is not valid JSON', { jsonErr, rawText });
-                    showNotification('Login gagal: response server tidak valid.', 'error');
-                }
-
-                // If server returned OK and a success payload, proceed
-                if (response.ok && data && data.success) {
-                    // Support two server response shapes:
-                    // 1) { success, message, token, user }
-                    // 2) { success, message, data: { token, user } }
-                    const payload = data.data && (typeof data.data === 'object') ? data.data : data;
-
-                    // Ensure token exists before storing
-                    if (payload.token) {
-                        localStorage.setItem('s4_token', payload.token);
-                        // Persist token as cookie too as a fallback for page reloads
-                        try { setCookie('s4_token', payload.token, 365); } catch (e) {}
-                    } else {
-                        console.warn('Login: response missing token', data);
-                    }
-
-                    let normalized = normalizeUser(payload.user);
-                    if (!normalized || !normalized.username) {
-                        // Try fetching user data via API
-                        const tokenToUse = payload.token || localStorage.getItem('s4_token');
-                        normalized = await fetchUserFromApi(tokenToUse);
-                    }
-                    if (normalized) {
-                        localStorage.setItem('s4_user', JSON.stringify(normalized));
-                    }
-                    // Force show menu using stored value (fallback to parsing storage)
-                    try {
-                        const stored = normalized || JSON.parse(localStorage.getItem('s4_user'));
-                        console.log('Login: storing user, showing menu for', stored);
-                        if (stored && stored.username) showUserMenu(stored);
-                        if (typeof updateDebugOverlay === 'function') updateDebugOverlay();
-                    } catch (e) {
-                        console.warn('Login: could not show user menu', e);
-                    }
-                    closeModal('login');
-                    const displayName = normalized && normalized.username ? normalized.username : '';
-                    showNotification('Login berhasil! Selamat datang kembali, ' + displayName + '!', 'success');
-                } else {
-                    // When login fails, surface server message and full payload in console for diagnosis
-                    console.warn('Login failed', { status: response.status, ok: response.ok, body: data });
-                    const msg = (data && data.message) ? data.message : 'Login gagal. Silakan coba lagi.';
-                    showNotification(msg, 'error');
-                }
-            } catch (error) {
-                console.error('Login error:', error);
-                showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
-            } finally {
-                // Reset button state
-                loginBtn.disabled = false;
-                loginBtnText.textContent = 'Masuk';
-                loginSpinner.classList.add('hidden');
-            }
-        }
-
-        // Handle registration
-        async function handleRegister(event) {
-            event.preventDefault();
-            
-            const username = document.getElementById('registerUsername').value;
-            const password = document.getElementById('registerPassword').value;
-            const confirmPassword = document.getElementById('registerConfirmPassword').value;
-            const registerBtn = document.getElementById('registerBtn');
-            const registerBtnText = document.getElementById('registerBtnText');
-            const registerSpinner = document.getElementById('registerSpinner');
-            
-            // Validate passwords match
-            if (password !== confirmPassword) {
-                showNotification('Password tidak cocok!', 'error');
-                return;
-            }
-            
-            // Show loading state
-            registerBtn.disabled = true;
-            registerBtnText.textContent = 'Memproses...';
-            registerSpinner.classList.remove('hidden');
-            
-            try {
-                const response = await fetch(`${API_BASE_URL}/register.php`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ username, password })
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok && data && data.success) {
-                    // Support server response shapes where token/user may be nested in `data`
-                    const payload = data.data && (typeof data.data === 'object') ? data.data : data;
-
-                    // Save token and normalized user data (or fetch if missing)
-                    if (payload.token) {
-                        localStorage.setItem('s4_token', payload.token);
-                        try { setCookie('s4_token', payload.token, 365); } catch (e) {}
-                    }
-
-                    let normalized = normalizeUser(payload.user);
-                    if (!normalized || !normalized.username) {
-                        normalized = await fetchUserFromApi(payload.token || localStorage.getItem('s4_token'));
-                    }
-                    if (normalized) {
-                        localStorage.setItem('s4_user', JSON.stringify(normalized));
-                    }
-                    try {
-                        const stored = normalized || JSON.parse(localStorage.getItem('s4_user'));
-                        console.log('Register: storing user, showing menu for', stored);
-                        if (stored && stored.username) showUserMenu(stored);
-                        if (typeof updateDebugOverlay === 'function') updateDebugOverlay();
-                    } catch (e) {
-                        console.warn('Register: could not show user menu', e);
-                    }
-                    closeModal('register');
-                    const displayName = normalized && normalized.username ? normalized.username : '';
-                    showNotification('Registrasi berhasil! Selamat datang di S4 League, ' + displayName + '!', 'success');
-                } else {
-                    showNotification(data.message || 'Registrasi gagal. Silakan coba lagi.', 'error');
-                }
-            } catch (error) {
-                console.error('Registration error:', error);
-                showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
-            } finally {
-                // Reset button state
-                registerBtn.disabled = false;
-                registerBtnText.textContent = 'Daftar';
-                registerSpinner.classList.add('hidden');
-            }
-        }
-
-        // Show user menu
-        function showUserMenu(user) {
-            if (!user || !user.username) return;
-            const authButtons = document.getElementById('auth-buttons');
-            const userMenuEl = document.getElementById('user-menu');
-            const usernameEl = document.getElementById('username');
-            const avatarEl = document.getElementById('user-avatar');
-            if (authButtons) authButtons.classList.add('hidden');
-            if (userMenuEl) userMenuEl.classList.remove('hidden');
-            if (usernameEl) usernameEl.textContent = user.username;
-            if (avatarEl) avatarEl.src = user.avatar || 'https://randomuser.me/api/portraits/men/32.jpg';
-        }
-
-        // Toggle dropdown
-        function toggleDropdown() {
-            const dropdown = document.getElementById('dropdown');
-            dropdown.classList.toggle('show');
-        }
-
-        // Logout
-        function logout() {
-            // Call logout API
-            fetch(`${API_BASE_URL}/logout.php`, {
-                method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + localStorage.getItem('s4_token')
-                }
-            }).catch(error => console.error('Logout error:', error));
-            
-            // Clear local storage and cookie
-            localStorage.removeItem('s4_token');
-            localStorage.removeItem('s4_user');
-            try { clearCookie('s4_token'); } catch (e) {}
-            
-            // Update UI
-            document.getElementById('auth-buttons').classList.remove('hidden');
-            document.getElementById('user-menu').classList.add('hidden');
-            showNotification('Anda telah keluar dari akun.', 'info');
-            if (typeof updateDebugOverlay === 'function') updateDebugOverlay();
-        }
-
-        // Open change password modal
-        function openChangePasswordModal() {
-            // Close any existing modal
-            const existingModal = document.getElementById('changePasswordModal');
-            if (existingModal) {
-                existingModal.remove();
-            }
-            
-            // Create modal
-            const modal = document.createElement('div');
-            modal.className = 'modal';
-            modal.id = 'changePasswordModal';
-            modal.innerHTML = `
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2 class="text-2xl font-bold neon-cyan">Ubah Password</h2>
-                        <button onclick="closeModal('changePassword')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
-                            <i class="fas fa-times text-xl"></i>
-                        </button>
-                    </div>
-                    <div class="p-6">
-                        <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
-                            <div class="mb-4">
-                                <label class="block text-sm font-medium mb-2">Password Saat Ini</label>
-                                <input type="password" id="currentPassword" class="form-input" required>
-                            </div>
-                            <div class="mb-4">
-                                <label class="block text-sm font-medium mb-2">Password Baru</label>
-                                <input type="password" id="newPassword" class="form-input" required>
-                            </div>
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-2">Konfirmasi Password Baru</label>
-                                <input type="password" id="confirmNewPassword" class="form-input" required>
-                            </div>
-                            <button type="submit" id="changePasswordBtn" class="btn-primary w-full mb-4 flex items-center justify-center">
-                                <span id="changePasswordBtnText">Ubah Password</span>
-                                <div id="changePasswordSpinner" class="spinner ml-2 hidden"></div>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-            modal.style.display = 'block';
-        }
-
-        // Handle change password
-        async function handleChangePassword(event) {
-            event.preventDefault();
-            
-            const currentPassword = document.getElementById('currentPassword').value;
-            const newPassword = document.getElementById('newPassword').value;
-            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
-            const changePasswordBtn = document.getElementById('changePasswordBtn');
-            const changePasswordBtnText = document.getElementById('changePasswordBtnText');
-            const changePasswordSpinner = document.getElementById('changePasswordSpinner');
-            
-            // Validate passwords match
-            if (newPassword !== confirmNewPassword) {
-                showNotification('Password baru tidak cocok!', 'error');
-                return;
-            }
-            
-            // Show loading state
-            changePasswordBtn.disabled = true;
-            changePasswordBtnText.textContent = 'Memproses...';
-            changePasswordSpinner.classList.remove('hidden');
-            
-            try {
-                const response = await fetch(`${API_BASE_URL}/change_password.php`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer ' + localStorage.getItem('s4_token')
-                    },
-                    body: JSON.stringify({ currentPassword, newPassword })
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok && data.success) {
-                    closeModal('changePassword');
-                    showNotification('Password berhasil diubah!', 'success');
-                    // Clear form
-                    document.getElementById('changePasswordForm').reset();
-                } else {
-                    showNotification(data.message || 'Gagal mengubah password. Silakan coba lagi.', 'error');
-                }
-            } catch (error) {
-                console.error('Change password error:', error);
-                showNotification('Terjadi kesalahan. Silakan coba lagi.', 'error');
-            } finally {
-                // Reset button state
-                changePasswordBtn.disabled = false;
-                changePasswordBtnText.textContent = 'Ubah Password';
-                changePasswordSpinner.classList.add('hidden');
-            }
-        }
-
-        // Handle newsletter subscription
-        function handleNewsletter(event) {
-            event.preventDefault();
-            const email = event.target.querySelector('input[type="email"]').value;
-            showNotification('Terima kasih! Anda telah berlangganan newsletter kami.', 'success');
-            event.target.reset();
-        }
-
-        // Show notification
-        function showNotification(message, type) {
-            const notification = document.createElement('div');
-            notification.className = `fixed top-20 right-6 px-6 py-3 rounded-lg shadow-lg z-50 ${
-                type === 'success' ? 'bg-green-600' : 
-                type === 'error' ? 'bg-red-600' : 
-                'bg-blue-600'
-            } text-white`;
-            notification.textContent = message;
-            
-            document.body.appendChild(notification);
-            
-            setTimeout(() => {
-                notification.remove();
-            }, 3000);
-        }
-
-        // Normalize user object keys coming from the server (handles PHP capitalized keys)
-        function normalizeUser(raw) {
-            if (!raw) return null;
-            return {
-                id: raw.Id ?? raw.id ?? null,
-                username: raw.username ?? raw.Username ?? raw.Nickname ?? '',
-                avatar: raw.avatar ?? raw.Avatar ?? null
-            };
-        }
-
-        // Fetch user data from API using token (fallback if login/register didn't return user)
-        async function fetchUserFromApi(token) {
-            if (!token) return null;
-            try {
-                const resp = await fetch(`${API_BASE_URL}/get_user_data.php`, {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': 'Bearer ' + token
-                    }
-                });
-                if (!resp.ok) return null;
-                const j = await resp.json();
-                if (j && j.success && j.user) {
-                    return normalizeUser(j.user);
-                }
-                return null;
-            } catch (e) {
-                console.warn('fetchUserFromApi error', e);
-                return null;
-            }
-        }
-
-        // Fetch clans and render the "Clan of the Month" area
-        async function fetchAndRenderClanOfMonth() {
-            try {
-                const resp = await fetch(`${API_BASE_URL}/get_clans.php`);
-                if (!resp.ok) return;
-                const j = await resp.json();
-                const clans = (j && j.data) ? j.data : (Array.isArray(j) ? j : []);
-                if (!Array.isArray(clans) || clans.length === 0) return;
-
-                // Choose the clan with the highest MemberCount (fallback to first)
-                let best = clans[0];
-                try {
-                    best = clans.reduce((a,b)=>{
-                        const ma = parseInt(a.MemberCount||a.membercount||0,10)||0;
-                        const mb = parseInt(b.MemberCount||b.membercount||0,10)||0;
-                        return (mb>ma)?b:a;
-                    }, clans[0]);
-                } catch(e) { best = clans[0]; }
-
-                const name = best.Name || best.ClanName || best.Title || best.name || ('Clan ' + (best.Id||best.id||''));
-                const logo = best.Logo || best.Image || best.Avatar || best.logo || 'https://images.unsplash.com/photo-1554080351-a76ca4bcf889?auto=format&fit=crop&w=800';
-                const members = best.MemberCount || best.membercount || 0;
-                const desc = best.Description || best.Desc || best.description || 'Clan unggulan bulan ini.';
-
-                const clanLogoImg = document.getElementById('clanLogoImg');
-                const clanName = document.getElementById('clanName');
-                const clanRank = document.getElementById('clanRank');
-                const clanDesc = document.getElementById('clanDesc');
-                const clanWinRate = document.getElementById('clanWinRate');
-                const clanMembers = document.getElementById('clanMembers');
-                const clanProfileLink = document.getElementById('clanProfileLink');
-
-                if (clanLogoImg) clanLogoImg.src = logo;
-                if (clanName) clanName.textContent = name;
-                if (clanRank) clanRank.textContent = 'Rank: #1';
-                if (clanDesc) clanDesc.textContent = desc;
-                if (clanWinRate) clanWinRate.textContent = (best.WinRate || best.winrate || '-') ;
-                if (clanMembers) clanMembers.textContent = members;
-                if (clanProfileLink) {
-                    const id = best.Id || best.id || '';
-                    clanProfileLink.href = 'komunitas.html' + (id ? ('?clan=' + encodeURIComponent(id)) : '');
-                }
-            } catch (e) {
-                console.warn('fetchAndRenderClanOfMonth error', e);
-            }
-        }
-
-        // Debug overlay removed — no-op placeholder kept for compatibility
-
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(event) {
-            const dropdown = document.getElementById('dropdown');
-            const userMenu = document.querySelector('.user-dropdown');
-            
-            if (userMenu && dropdown && !userMenu.contains(event.target)) {
-                dropdown.classList.remove('show');
-            }
-        });
-
-        // Smooth scrolling for anchor links
+        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                // Ignore bare hashes which are not valid selectors (href="#")
-                if (!href || href === '#') return;
+            anchor.addEventListener('click', function(e) {
                 e.preventDefault();
-                let target = null;
-                try {
-                    target = document.querySelector(href);
-                } catch (err) {
-                    // Invalid selector — ignore
-                    return;
-                }
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 20, 40, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 20, 40, 0.7)';
+            }
+        });
+
+        // Optional: Pause video on mobile if needed
+        window.addEventListener('load', () => {
+            const video = document.querySelector('.hero-video');
+            if (window.innerWidth < 768) {
+                video.pause();
+            }
+        });
+        
+        // === DNA FILTER SYSTEM ===
+document.querySelectorAll('.dna-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+
+        // Update active tab
+        document.querySelectorAll('.dna-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Filter cards
+        document.querySelectorAll('.dna-card').forEach(card => {
+            const categories = card.getAttribute('data-category').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+                card.style.display = 'block';
+                setTimeout(() => card.style.opacity = '1', 50);
+            } else {
+                card.style.opacity = '0';
+                setTimeout(() => card.style.display = 'none', 300);
+            }
+        });
+    });
+});
+
+// Init: show all
+document.querySelector('.dna-tab[data-filter="all"]').click();
+
+// === LEAF CURSOR + TRAIL EFFECT ===
+const cursor = document.querySelector('.leaf-cursor');
+const trails = [];
+let trailIndex = 0;
+const maxTrails = 12;
+
+document.addEventListener('mousemove', (e) => {
+    // Update posisi kursor utama
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+
+    // Buat trail setiap 80ms
+    if (!cursor.lastTrail || Date.now() - cursor.lastTrail > 80) {
+        cursor.lastTrail = Date.now();
+
+        let trail = trails[trailIndex];
+        if (!trail) {
+            trail = document.createElement('div');
+            trail.className = 'leaf-trail';
+            trail.innerHTML = `
+                <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm-1 10l-3-3 1.41-1.41L7 9.17l4.59-4.59L13 6l-6 6z" fill="#00ff9d"/>
+                </svg>
+            `;
+            document.body.appendChild(trail);
+            trails[trailIndex] = trail;
+        }
+
+        // Random rotasi & skala kecil
+        const rotate = Math.random() * 60 - 30;
+        const scale = 0.6 + Math.random() * 0.4;
+        trail.style.left = `${e.clientX}px`;
+        trail.style.top = `${e.clientY}px`;
+        trail.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${rotate}deg)`;
+        trail.style.opacity = '0.8';
+
+        // Reset animasi
+        trail.style.animation = 'none';
+        requestAnimationFrame(() => {
+            trail.style.animation = 'trailAnim 1.2s ease-out forwards';
+        });
+
+        trailIndex = (trailIndex + 1) % maxTrails;
+    }
+});
+
+// Optional: Efek saat hover link
+document.querySelectorAll('a, button, .btn, .dna-tab').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.4)';
+        cursor.querySelector('svg').style.filter = 'drop-shadow(0 0 15px rgba(0, 255, 157, 1))';
+    });
+    el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.querySelector('svg').style.filter = 'drop-shadow(0 0 8px rgba(0, 255, 157, 0.6))';
+    });
+});
+
+        // Burger Menu Toggle
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('active');
+                navLinks.classList.remove('active');
             });
         });
     </script>
+    <!-- Loader: fetch and inject character.html into #character-embed -->
+    <script>
+    (function(){
+        const container = document.getElementById('character-embed');
+        if (!container) return;
+
+        fetch('character.html').then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status} ${r.statusText}`);
+            return r.text();
+        }).then(html => {
+            // Parse fetched HTML
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            // Move any inline styles from fetched head into current head,
+            // but scope top-level selectors to #character-embed to avoid
+            // overriding the main page (body/html) styles.
+            [...doc.querySelectorAll('head style')].forEach(s => {
+                let css = s.textContent || '';
+                // Basic scoping: replace occurrences of body/html/canvas selectors
+                // with a scoped selector. This is a conservative approach and
+                // works for the character module CSS here.
+                css = css.replace(/(^|[\s,>+~])body([\s,{>+~])/g, '$1#character-embed$2');
+                css = css.replace(/(^|[\s,>+~])html([\s,{>+~])/g, '$1#character-embed$2');
+                css = css.replace(/(^|[\s,>+~])canvas([\s,{>+~])/g, '$1#character-embed canvas$2');
+
+                const st = document.createElement('style');
+                st.textContent = css;
+                document.head.appendChild(st);
+            });
+
+            // Insert body content into container
+            const fetchedBody = doc.body.innerHTML;
+            container.innerHTML = fetchedBody;
+
+            // Execute scripts from fetched HTML in order
+            const scripts = doc.querySelectorAll('script');
+            (async function runScripts(){
+                for (const s of scripts) {
+                    if (s.src) {
+                        // skip if same src already present
+                        if (document.querySelector(`script[src="${s.src}"]`)) continue;
+                        await new Promise((res, rej) => {
+                            const sc = document.createElement('script');
+                            sc.src = s.src;
+                            sc.onload = res; sc.onerror = res;
+                            document.body.appendChild(sc);
+                        });
+                    } else {
+                        // inline script: create and append to execute
+                        const sc = document.createElement('script');
+                        sc.textContent = s.textContent;
+                        document.body.appendChild(sc);
+                    }
+                }
+            })();
+
+        }).catch(err => {
+            console.error('Error loading character.html', err);
+            if (container) {
+                // Show detailed message and fallback to iframe to guarantee isolation
+                container.innerHTML = `
+                    <iframe src="character.html" style="width:100%;height:600px;border:0;border-radius:8px;overflow:hidden;"></iframe>
+                `;
+            }
+        });
+    })();
+    </script>
+    <script>
+// --- PERBAIKAN MENU BURGER (TAMBAHKAN DI AKHIR BODY) ---
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("Memulai inisialisasi menu burger...");
+
+    const burgerIcon = document.querySelector('.burger');
+    const navMenu = document.querySelector('.nav-links');
+
+    // Cek apakah elemen ditemukan
+    if (burgerIcon && navMenu) {
+        console.log("Elemen burger dan nav-links ditemukan.");
+
+        // Fungsi untuk membuka/tutup menu
+        function toggleMenu() {
+            burgerIcon.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            console.log("Menu diklik, status active:", burgerIcon.classList.contains('active'));
+        }
+
+        // Event listener untuk ikon burger
+        burgerIcon.addEventListener('click', toggleMenu);
+
+        // Event listener untuk menutup menu saat link diklik
+        const menuLinks = navMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                console.log("Link diklik, menutup menu.");
+                burgerIcon.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+    } else {
+        console.error("Elemen .burger atau .nav-links tidak ditemukan. Pastikan HTML sudah benar.");
+    }
+});
+</script>
+    
+    <!-- Dropdown Menu Script - Fixed version -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("Initializing dropdown menu...");
+        
+        const dropdowns = document.querySelectorAll('.dropdown');
+        
+        dropdowns.forEach(dropdown => {
+            const toggle = dropdown.querySelector('.dropdown-toggle');
+            
+            if (toggle) {
+                // Click event for desktop
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    console.log("Dropdown toggle clicked");
+                    
+                    // Close other dropdowns
+                    dropdowns.forEach(other => {
+                        if (other !== dropdown) {
+                            other.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    dropdown.classList.toggle('active');
+                });
+            }
+            
+            // Handle dropdown menu links
+            const dropdownLinks = dropdown.querySelectorAll('.dropdown-menu a');
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Close dropdown when a link is clicked
+                    dropdown.classList.remove('active');
+                    
+                    // Close mobile menu if open
+                    const burger = document.querySelector('.burger');
+                    const navLinks = document.querySelector('.nav-links');
+                    if (burger && navLinks) {
+                        burger.classList.remove('active');
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+        
+        // Handle hover for desktop (optional enhancement)
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        if (!isTouchDevice) {
+            dropdowns.forEach(dropdown => {
+                dropdown.addEventListener('mouseenter', function() {
+                    this.classList.add('active');
+                });
+                
+                dropdown.addEventListener('mouseleave', function() {
+                    this.classList.remove('active');
+                });
+            });
+        }
+    });
+    </script>
+
 </body>
+
 </html>
