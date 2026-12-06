@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Reservasi Acara - Nama Usaha Anda</title>
+    <title>Reservasi Acara | Mata Air Ciburial</title>
     <style>
         /* --- Gaya Umum --- */
         body {
@@ -138,7 +138,6 @@
             padding: 20px;
             border-radius: 8px;
             margin-top: 20px;
-            border-left: 4px solid #3498db;
         }
 
         .price-row {
@@ -264,8 +263,281 @@
         }
 
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --accent: #04c3ff;
+            --page: #090b0f;
+            --panel: #141820;
+            --field: #0c1016;
+            --text: #fff;
+            --muted: #b6c0cc;
+            --line: rgba(255, 255, 255, .12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(16px, 4vw, 48px);
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(4, 195, 255, .14), transparent 42%),
+                var(--page);
+            color: var(--text);
+            font-family: "Rajdhani", "Segoe UI", sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .site-header {
+            width: min(100%, 760px);
+            margin: 0 auto 14px;
+        }
+
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 9px 13px;
+            border: 1px solid rgba(4, 195, 255, .4);
+            background: rgba(4, 195, 255, .04);
+            color: #d7f5ff;
+            font-family: "Orbitron", sans-serif;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: border-color .2s, background-color .2s, color .2s;
+        }
+
+        .home-link:hover {
+            border-color: var(--accent);
+            background: rgba(4, 195, 255, .1);
+            color: var(--accent);
+        }
+
+        .home-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(100%, 760px);
+            margin: 0 auto clamp(12px, 3vw, 32px);
+            padding: clamp(22px, 5vw, 48px);
+            border: 1px solid rgba(4, 195, 255, .22);
+            border-radius: 2px;
+            background: var(--panel);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, .42);
+        }
+
+        h1 {
+            margin: 0 0 30px;
+            padding: 0 0 22px;
+            border-bottom: 1px solid var(--line);
+            color: var(--text);
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: .04em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        h1::after {
+            display: block;
+            width: 58px;
+            height: 2px;
+            margin-top: 16px;
+            background: var(--accent);
+            content: "";
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        label {
+            margin-bottom: 7px;
+            color: #e6edf3;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            min-width: 0;
+            min-height: 48px;
+            padding: 11px 13px;
+            border: 1px solid #394451;
+            border-radius: 2px;
+            background: var(--field);
+            color: var(--text);
+            font: inherit;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input::placeholder,
+        textarea::placeholder { color: #aab5c2; opacity: 1; }
+
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            border-color: var(--accent);
+            outline: 2px solid rgba(4, 195, 255, .48);
+            outline-offset: 2px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] { accent-color: var(--accent); }
+        textarea { resize: vertical; }
+
+        .pricing-section,
+        .event-item,
+        .extra-items {
+            margin-bottom: 22px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            background: rgba(255, 255, 255, .025);
+        }
+
+        .pricing-section h4,
+        .event-item h4,
+        .extra-items h4 {
+            margin: 0 0 16px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--line);
+            color: var(--accent);
+            font-family: "Orbitron", sans-serif;
+            font-size: .9rem;
+            letter-spacing: .035em;
+            text-align: left;
+        }
+
+        .input-group { align-items: center; }
+        .input-group > * { min-width: 0; }
+        .input-group > span { color: var(--muted); }
+        .pricing-section .form-group:last-child { margin-bottom: 0; }
+        .event-item small { color: var(--muted); }
+
+        .extra-item {
+            gap: 10px;
+            min-height: 38px;
+            color: #e6edf3;
+        }
+
+        .extra-item label {
+            color: inherit;
+            font-weight: 500;
+        }
+
+        .extra-item-quantity input[type="number"] {
+            min-height: 40px;
+            margin-left: 0;
+            padding: 6px;
+        }
+
+        .price-section {
+            margin-top: 28px;
+            padding: 22px;
+            border: 1px solid rgba(4, 195, 255, .25);
+            border-radius: 2px;
+            background: rgba(4, 195, 255, .055);
+        }
+
+        .price-section h3,
+        .qris-section h3 {
+            margin: 0 0 16px;
+            color: var(--accent);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1rem;
+            letter-spacing: .04em;
+        }
+
+        .price-row {
+            gap: 16px;
+            margin-bottom: 8px;
+            color: #d7dfe8;
+        }
+
+        .price-row > :last-child { text-align: right; }
+        .price-row.total {
+            margin-top: 14px;
+            padding-top: 13px;
+            border-top: 1px solid var(--line);
+            color: var(--text);
+        }
+        .price-row.dp { color: #8ce2ff; }
+        .price-row.discount { color: #8ce2ff; }
+
+        .qris-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .qris-section p { color: var(--muted); }
+        .qris-section img {
+            width: min(100%, 220px);
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            background: #fff;
+        }
+
+        .button-container { gap: 12px; }
+        .button-container button {
+            min-height: 52px;
+            padding: 12px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 2px;
+            font-family: "Orbitron", sans-serif;
+            font-size: .76rem;
+            letter-spacing: .035em;
+            transition: background-color .2s, color .2s, transform .2s;
+        }
+
+        .button-amar { background: var(--accent); color: var(--page); }
+        .button-amar:hover { background: #55d5ff; transform: translateY(-1px); }
+        .button-admin { background: transparent; color: var(--accent); }
+        .button-admin:hover { background: rgba(4, 195, 255, .1); }
+
+        @media (max-width: 560px) {
+            body { padding: 12px; }
+            .container { margin: 0 auto 8px; padding: 22px 18px; }
+            .input-group { flex-wrap: wrap; }
+            .input-group > select,
+            .input-group > input { flex: 1 1 0; }
+            .input-group > span { flex: 0 0 auto; }
+            .button-container { flex-direction: column; }
+            .button-container button { width: 100%; }
+            .price-section,
+            .pricing-section,
+            .event-item,
+            .extra-items { padding: 18px 14px; }
+            .price-row { font-size: 16px; }
+        }
+    </style>
 </head>
 <body>
+
+    <header class="site-header">
+        <a class="home-link" href="index.html">
+            <span aria-hidden="true">&larr;</span>
+            <span>Kembali ke Beranda</span>
+        </a>
+    </header>
 
     <div class="container">
         <h1>Formulir Reservasi Acara</h1>

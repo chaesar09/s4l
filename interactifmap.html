@@ -1,542 +1,1424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peta Interaktif Denah Camp</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: #2c7a2c;
-            color: white;
-            padding: 1rem 2rem;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        header h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-        
-        .map-container {
-            position: relative;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 2rem;
-        }
-        
-        #map {
-            height: 600px;
-            width: 100%;
-            position: relative;
-        }
-        
-        .map-image {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 1;
-        }
-        
-        .map-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-        }
-        
-        .area-marker {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: rgba(44, 122, 44, 0.7);
-            border: 2px solid white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-        
-        .area-marker:hover {
-            transform: scale(1.2);
-            background-color: rgba(44, 122, 44, 0.9);
-            z-index: 10;
-        }
-        
-        /* Posisi marker yang disesuaikan dengan lokasi pada gambar */
-        .area-marker.cluster-a { top: 30%; left: 40%; }
-        .area-marker.cluster-b { top: 25%; left: 45%; }
-        .area-marker.cluster-c { top: 30%; left: 65%; }
-        .area-marker.cluster-d { top: 45%; left: 60%; }
-        .area-marker.kedai-kopi { top: 45%; left: 25%; }
-        .area-marker.glamping { top: 55%; left: 60%; }
-        .area-marker.pemancingan { top: 55%; left: 35%; }
-        .area-marker.kolam { top: 50%; left: 45%; }
-        .area-marker.air-toilet { top: 25%; left: 35%; }
-        
-        .info-panel {
-            background-color: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-        
-        .info-panel h2 {
-            color: #2c7a2c;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-        
-        .area-info {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        .area-info.active {
-            display: block;
-        }
-        
-        .area-info h3 {
-            color: #2c7a2c;
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-        
-        .area-info p {
-            margin-bottom: 1rem;
-        }
-        
-        .area-info .features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-        
-        .area-info .feature {
-            background-color: #f0f7f0;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-        
-        .area-info .feature i {
-            color: #2c7a2c;
-        }
-        
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .legend-color {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background-color: rgba(44, 122, 44, 0.7);
-        }
-        
-        .instructions {
-            background-color: #f0f7f0;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-        }
-        
-        .instructions p {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .instructions i {
-            color: #2c7a2c;
-        }
-        
-        .tooltip {
-            position: absolute;
-            background-color: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 0.5rem 0.8rem;
-            border-radius: 5px;
-            font-size: 0.9rem;
-            pointer-events: none;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .tooltip.show {
-            opacity: 1;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.5rem;
-            }
-            
-            #map {
-                height: 400px;
-            }
-            
-            .area-marker {
-                width: 30px;
-                height: 30px;
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="Jelajahi area camping, glamping, dan fasilitas di Mata Air Ciburial melalui denah interaktif.">
+  <title>Denah Kawasan — Mata Air Ciburial</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0f;
+      --surface: #11151c;
+      --surface-raised: #171d26;
+      --surface-hover: #1d2631;
+      --line: rgba(165, 190, 202, .13);
+      --line-strong: rgba(165, 190, 202, .22);
+      --cyan: #04c3ff;
+      --cyan-soft: #78ddff;
+      --sage: #a4baa8;
+      --text: #f3f7f8;
+      --muted: #a8b4bc;
+      --quiet: #82909a;
+      --header-height: 70px;
+      --panel-width: 350px;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-width: 320px; min-height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan-soft);
+      outline-offset: 3px;
+    }
+
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 5;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 30px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 11, 15, .96);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(4, 195, 255, .45);
+      color: var(--cyan);
+      background: rgba(4, 195, 255, .07);
+    }
+
+    .brand-mark svg { width: 19px; height: 19px; }
+
+    .brand-name {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .18em;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .06em;
+    }
+
+    .topnav a { transition: color .18s ease; }
+    .topnav a:hover, .topnav [aria-current="page"] { color: var(--text); }
+
+    .directions-link {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 13px;
+      border: 1px solid rgba(4, 195, 255, .48);
+      color: var(--cyan-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    .directions-link:hover {
+      border-color: var(--cyan);
+      background: rgba(4, 195, 255, .08);
+    }
+
+    .directions-link svg { width: 15px; height: 15px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: var(--panel-width) minmax(0, 1fr);
+      height: calc(100dvh - var(--header-height));
+      min-height: calc(100dvh - var(--header-height));
+    }
+
+    .explore-panel {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      scrollbar-color: #39434c transparent;
+      scrollbar-width: thin;
+    }
+
+    .panel-heading {
+      padding: 27px 23px 18px;
+    }
+
+    .panel-heading h1 {
+      max-width: 280px;
+      margin: 0;
+      font-size: clamp(25px, 2.2vw, 31px);
+      font-weight: 690;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .panel-heading p {
+      max-width: 290px;
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin: 0 20px;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--quiet);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: #0c1016;
+      color: var(--text);
+      font-size: 12px;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+
+    .search-input::placeholder { color: var(--quiet); }
+    .search-input:focus { border-color: rgba(4, 195, 255, .65); background: #0d131a; outline: none; }
+
+    .clear-search {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .clear-search[hidden] { display: none; }
+    .clear-search svg { width: 14px; height: 14px; }
+
+    .filter-area {
+      padding: 19px 20px 14px;
+    }
+
+    .filter-label {
+      margin: 0 0 9px;
+      color: var(--quiet);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-button {
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+    }
+
+    .filter-button:hover { border-color: var(--line-strong); color: var(--text); }
+    .filter-button[aria-pressed="true"] {
+      border-color: rgba(4, 195, 255, .56);
+      background: rgba(4, 195, 255, .1);
+      color: var(--cyan-soft);
+    }
+
+    .area-list-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 22px 9px;
+      color: var(--quiet);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .area-count {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .area-list {
+      min-height: 108px;
+      max-height: min(39vh, 360px);
+      overflow-y: auto;
+      padding: 0 10px 8px;
+      margin: 0;
+      list-style: none;
+      scrollbar-color: #39434c transparent;
+      scrollbar-width: thin;
+    }
+
+    .area-row {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .16s ease, border-color .16s ease;
+    }
+
+    .area-row:hover { background: rgba(255,255,255,.035); }
+    .area-row[aria-current="true"] {
+      border-color: rgba(4, 195, 255, .22);
+      background: rgba(4, 195, 255, .07);
+    }
+
+    .area-row[hidden], .map-marker[hidden] { display: none; }
+
+    .row-icon {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: #0c1117;
+      color: var(--sage);
+    }
+
+    .row-icon svg { width: 16px; height: 16px; }
+    .area-row[aria-current="true"] .row-icon { border-color: rgba(4,195,255,.32); color: var(--cyan-soft); }
+
+    .row-copy { min-width: 0; flex: 1; }
+
+    .row-title {
+      display: block;
+      overflow: hidden;
+      color: #e8eef0;
+      font-size: 12px;
+      font-weight: 680;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-category {
+      display: block;
+      margin-top: 2px;
+      color: var(--quiet);
+      font-size: 10px;
+      letter-spacing: .025em;
+    }
+
+    .row-arrow { width: 14px; height: 14px; color: var(--quiet); }
+    .area-row[aria-current="true"] .row-arrow { color: var(--cyan); }
+
+    .empty-state {
+      padding: 18px 12px 22px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .empty-state[hidden] { display: none; }
+
+    .detail-panel {
+      min-height: 150px;
+      margin-top: auto;
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--line);
+      background: #0e1218;
+    }
+
+    .detail-placeholder {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .detail-content[hidden], .detail-placeholder[hidden] { display: none; }
+
+    .detail-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .detail-category {
+      color: var(--cyan-soft);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .detail-content h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+
+    .detail-content p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      color: #bdc9ce;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .detail-media {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .detail-media[hidden] { display: none; }
+
+    .detail-media-item {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      background: #090d12;
+    }
+
+    .detail-media-item img,
+    .detail-media-item video {
+      display: block;
+      width: 100%;
+      max-height: 250px;
+      background: #090d12;
+    }
+
+    .detail-media-item img { object-fit: contain; }
+    .detail-media-item video { aspect-ratio: 16 / 9; }
+
+    .detail-media-item figcaption {
+      padding: 8px 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .map-stage {
+      position: relative;
+      display: flex;
+      height: 100%;
+      min-width: 0;
+      min-height: min(760px, calc(100dvh - var(--header-height)));
+      flex-direction: column;
+      overflow: hidden;
+      background: #0b1014;
+    }
+
+    .map-stage::before {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 22%, rgba(4, 195, 255, .085), transparent 36%),
+        radial-gradient(ellipse at 18% 82%, rgba(103, 137, 108, .11), transparent 38%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .map-toolbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 73px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 11, 15, .68);
+    }
+
+    .map-caption {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .map-caption-copy { min-width: 0; }
+
+    .map-caption h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 690;
+      letter-spacing: -.015em;
+    }
+
+    .map-caption p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .map-status-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .zoom-level {
+      min-width: 43px;
+      color: var(--muted);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .map-control {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      background: rgba(17, 21, 28, .85);
+      color: #d3dcdf;
+      cursor: pointer;
+      transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+    }
+
+    .map-control:hover { border-color: rgba(4,195,255,.48); background: #151d25; color: var(--cyan-soft); }
+    .map-control svg { width: 15px; height: 15px; }
+
+    .map-viewport {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 1;
+      min-height: 440px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .map-viewport.is-dragging { cursor: grabbing; }
+    .map-viewport.is-dragging .map-art { transition: none; }
+
+    .map-art {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1066 / 992;
+      transform: translate(var(--map-x, 0px), var(--map-y, 0px)) scale(var(--map-scale, 1));
+      transform-origin: 50% 50%;
+      transition: transform .24s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .map-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .map-marker {
+      position: absolute;
+      z-index: 1;
+      left: var(--marker-x);
+      top: var(--marker-y);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(221, 246, 255, .9);
+      border-radius: 50%;
+      background: rgba(4, 195, 255, .92);
+      color: #071219;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .38);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+
+    .map-marker svg { width: 17px; height: 17px; }
+
+    .map-marker[data-kind="camp"] {
+      border-radius: 12px 12px 12px 2px;
+      background: #b6d2bd;
+      color: #102017;
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    .map-marker[data-kind="camp"] .marker-glyph { transform: rotate(45deg); }
+    .map-marker[data-kind="camp"] svg { width: 15px; height: 15px; }
+
+    .map-marker:hover, .map-marker[aria-pressed="true"] {
+      z-index: 3;
+      background: #f2fbff;
+      box-shadow: 0 7px 22px rgba(0, 0, 0, .42);
+    }
+
+    .map-marker:hover { transform: translate(-50%, -50%) scale(1.09); }
+    .map-marker[data-kind="camp"]:hover { transform: translate(-50%, -50%) rotate(-45deg) scale(1.09); }
+    .map-marker[aria-pressed="true"]:not([data-kind="camp"]) { transform: translate(-50%, -50%) scale(1.06); }
+    .map-marker[data-kind="camp"][aria-pressed="true"] { transform: translate(-50%, -50%) rotate(-45deg) scale(1.06); }
+    .map-marker[aria-pressed="true"] { outline: 2px solid var(--cyan-soft); outline-offset: 4px; }
+
+    .map-legend {
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 13px;
+      max-width: 270px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(9, 11, 15, .83);
+      color: #bdc9ce;
+      font-size: 9px;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .legend-dot.camp { border-radius: 2px; background: var(--sage); transform: rotate(45deg); }
+
+    .map-note {
+      position: absolute;
+      z-index: 2;
+      left: 20px;
+      bottom: 20px;
+      max-width: 310px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      background: rgba(9, 11, 15, .82);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .map-note strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .map-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 20px;
+      border-top: 1px solid var(--line);
+      color: var(--quiet);
+      font-size: 9px;
+      letter-spacing: .025em;
+    }
+
+    .map-message { min-height: 1em; }
+
+    .map-credit {
+      white-space: nowrap;
+    }
+
+    .map-credit a { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(168,180,188,.42); text-underline-offset: 3px; }
+    .map-credit a:hover { color: var(--cyan-soft); }
+
+    .noscript {
+      margin: 20px;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (min-width: 1100px) and (min-height: 780px) {
+      .area-list { max-height: min(43vh, 410px); }
+    }
+
+    @media (max-width: 880px) {
+      :root { --header-height: 62px; }
+
+      .topbar { padding: 0 18px; }
+      .topnav { gap: 16px; }
+      .workspace {
+        height: auto;
+        min-height: calc(100dvh - var(--header-height));
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "map" "panel";
+      }
+
+      .map-stage {
+        height: auto;
+        min-height: 0;
+        grid-area: map;
+      }
+
+      .map-viewport {
+        height: clamp(360px, 51vh, 600px);
+        min-height: 0;
+        flex: 0 0 auto;
+      }
+
+      .explore-panel {
+        grid-area: panel;
+        overflow: visible;
+        border-top: 1px solid var(--line);
+        border-right: 0;
+      }
+
+      .panel-heading { padding-top: 23px; }
+      .area-list { max-height: 360px; }
+      .detail-panel { margin-top: 0; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --header-height: 58px; }
+
+      .topbar { gap: 10px; padding: 0 13px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-name { font-size: 11px; letter-spacing: .14em; }
+      .brand-name span { font-size: 8px; letter-spacing: .14em; }
+      .topnav { gap: 0; }
+      .topnav a:first-child { display: none; }
+      .topnav a[aria-current="page"] { display: none; }
+
+      .directions-link { min-height: 34px; gap: 6px; padding: 0 9px; font-size: 9px; }
+      .directions-link svg { width: 13px; height: 13px; }
+
+      .map-toolbar { min-height: 64px; padding: 10px 12px; }
+      .map-caption { gap: 8px; }
+      .map-caption h2 { font-size: 12px; }
+      .map-caption p { max-width: 190px; font-size: 9px; }
+      .map-control { width: 31px; height: 31px; }
+      .zoom-level { min-width: 37px; font-size: 9px; }
+      .map-viewport { height: clamp(360px, 48vh, 470px); }
+
+      .map-marker { width: 33px; height: 33px; }
+      .map-marker svg { width: 15px; height: 15px; }
+      .map-marker[data-kind="camp"] svg { width: 14px; height: 14px; }
+      .map-note { left: 10px; bottom: 10px; max-width: 194px; padding: 8px 9px; font-size: 9px; }
+      .map-note strong { font-size: 9px; }
+      .map-legend { right: 10px; bottom: 10px; gap: 6px; max-width: 145px; padding: 8px; font-size: 8px; }
+      .legend-item { gap: 5px; }
+      .map-footer { align-items: flex-start; flex-direction: column; gap: 3px; padding: 8px 12px; }
+
+      .panel-heading { padding: 22px 18px 15px; }
+      .panel-heading h1 { font-size: 28px; }
+      .search-wrap { margin: 0 16px; }
+      .filter-area { padding: 17px 16px 13px; }
+      .area-list-heading { padding-right: 18px; padding-left: 18px; }
+      .area-list { padding-right: 8px; padding-left: 8px; }
+      .detail-panel { padding-right: 18px; padding-left: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1><i class="fas fa-map-marked-alt"></i> Peta Interaktif Denah Camp</h1>
-        <p>Jelajahi area-area di Denah Camp dengan mengklik marker pada peta</p>
-    </header>
-    
-    <div class="container">
-        <div class="instructions">
-            <p><i class="fas fa-info-circle"></i> Klik pada marker di peta untuk melihat informasi detail tentang setiap area.</p>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-spring" viewBox="0 0 24 24">
+      <path d="M12 2.8c-2.6 3.8-6.2 7.6-6.2 11.6a6.2 6.2 0 0 0 12.4 0C18.2 10.4 14.6 6.6 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 15.1c.3 1.5 1.3 2.4 2.8 2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+      <path d="M4.6 8.5A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M4.6 4.7v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-tent" viewBox="0 0 24 24">
+      <path d="m3 20 9-16 9 16H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m9 20 3-7 3 7M7.4 12h9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-camper" viewBox="0 0 24 24">
+      <path d="M3 7.5h12.5a2 2 0 0 1 2 2V18H3V7.5ZM17.5 11h2.1l1.4 2.3V18h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="7" cy="18.2" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="18.5" cy="18.2" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M6 11h5M6 14h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-coffee" viewBox="0 0 24 24">
+      <path d="M5 8h12v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8ZM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 4v2M12 4v2M16 4v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-glamp" viewBox="0 0 24 24">
+      <path d="m3 19 9-14 9 14H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m9 19 3-7 3 7M12 5V2M6.5 8.8 4.4 7.2M17.5 8.8l2.1-1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 24 24">
+      <path d="M3 12s3.2-5 9-5c3.4 0 5.7 2 7 5-1.3 3-3.6 5-7 5-5.8 0-9-5-9-5ZM19 12l3-3v6l-3-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="9" cy="11" r=".8" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-water" viewBox="0 0 24 24">
+      <path d="M3 8c2.2 0 2.2-1.5 4.5-1.5S9.8 8 12 8s2.2-1.5 4.5-1.5S18.8 8 21 8M3 13c2.2 0 2.2-1.5 4.5-1.5S9.8 13 12 13s2.2-1.5 4.5-1.5S18.8 13 21 13M3 18c2.2 0 2.2-1.5 4.5-1.5S9.8 18 12 18s2.2-1.5 4.5-1.5S18.8 18 21 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-restroom" viewBox="0 0 24 24">
+      <circle cx="8" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M5.2 20v-6l-1.4 2M10.8 20v-6l1.4 2M5.2 9h5.6l1.2 4H4l1.2-4ZM17 4v6M15 7h4M17 10v10M14 20h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-move" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Mata Air Ciburial, kembali ke beranda">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-spring"></use></svg></span>
+      <span class="brand-name">MATA AIR<span>CIBURIAL · BOGOR</span></span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="interactifmap.html" aria-current="page">Denah kawasan</a>
+    </nav>
+    <a class="directions-link" href="https://maps.google.com/?q=-6.701534677382144,106.97313539340013" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true"><use href="#icon-pin"></use></svg>
+      Petunjuk arah
+    </a>
+  </header>
+
+  <main class="workspace">
+    <aside class="explore-panel" aria-labelledby="page-title">
+      <div class="panel-heading">
+        <h1 id="page-title">Jelajahi kawasan</h1>
+        <p>Temukan area camping, pengalaman alam, dan fasilitas yang tersedia.</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        <label class="sr-only" for="area-search">Cari area atau fasilitas</label>
+        <input class="search-input" id="area-search" type="search" placeholder="Cari area atau fasilitas" autocomplete="off">
+        <button class="clear-search" id="clear-search" type="button" aria-label="Hapus pencarian" hidden>
+          <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="filter-area">
+        <p class="filter-label" id="filter-label">Tampilkan</p>
+        <div class="filter-list" role="group" aria-labelledby="filter-label">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Semua area</button>
+          <button class="filter-button" type="button" data-filter="camp" aria-pressed="false">Camping</button>
+          <button class="filter-button" type="button" data-filter="rekreasi" aria-pressed="false">Rekreasi</button>
+          <button class="filter-button" type="button" data-filter="fasilitas" aria-pressed="false">Fasilitas</button>
         </div>
-        
-        <div class="map-container">
-            <div id="map">
-                <!-- Gambar peta Denah Camp -->
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuXWREm7yhRbjpTmVnKrkcnHZMWlDWJq1G-hylJ52P4qsgBiKLbJKiSJUVJl3Edagj9UBwE3hOU9U-_tERpQV9TTUfaduSUHxrZypPoPM_zm6kSPTSisXuDrvwOydrvXJ4po3yWmqws7ZRkak9yNNqxgZjk3cR4m2Zw95gE-Ej0nQPqZ2uHeoztxsZ3wb8/s1477/WhatsApp%20Image%202026-05-24%20at%2015.28.42.jpeg" alt="Denah Camp Map" class="map-image">
-                
-                <div class="map-overlay">
-                    <!-- Marker untuk Cluster A -->
-                    <div class="area-marker cluster-a" data-area="cluster-a">
-                        <span>A</span>
-                    </div>
-                    
-                    <!-- Marker untuk Cluster B -->
-                    <div class="area-marker cluster-b" data-area="cluster-b">
-                        <span>B</span>
-                    </div>
-                    
-                    <!-- Marker untuk Cluster C -->
-                    <div class="area-marker cluster-c" data-area="cluster-c">
-                        <span>C</span>
-                    </div>
-                    
-                    <!-- Marker untuk Cluster D -->
-                    <div class="area-marker cluster-d" data-area="cluster-d">
-                        <span>D</span>
-                    </div>
-                    
-                    <!-- Marker untuk Kedai Kopi -->
-                    <div class="area-marker kedai-kopi" data-area="kedai-kopi">
-                        <i class="fas fa-coffee"></i>
-                    </div>
-                    
-                    <!-- Marker untuk Glamping -->
-                    <div class="area-marker glamping" data-area="glamping">
-                        <i class="fas fa-campground"></i>
-                    </div>
-                    
-                    <!-- Marker untuk Pemancingan -->
-                    <div class="area-marker pemancingan" data-area="pemancingan">
-                        <i class="fas fa-fish"></i>
-                    </div>
-                    
-                    <!-- Marker untuk Kolam -->
-                    <div class="area-marker kolam" data-area="kolam">
-                        <i class="fas fa-water"></i>
-                    </div>
-                    
-                    
-                    
-                    <!-- Marker untuk Air/Toilet -->
-                    <div class="area-marker air-toilet" data-area="air-toilet">
-                        <i class="fas fa-restroom"></i>
-                    </div>
-                </div>
-                
-                <div class="tooltip" id="tooltip"></div>
-            </div>
+      </div>
+
+      <div class="area-list-heading">
+        <span>Area di denah</span>
+        <span class="area-count" id="area-count">9 lokasi</span>
+      </div>
+      <ul class="area-list" id="area-list" aria-label="Daftar area"></ul>
+      <p class="empty-state" id="empty-state" hidden>Tidak ada area yang cocok. Coba kata kunci atau filter lain.</p>
+
+      <section class="detail-panel" aria-label="Informasi area terpilih" aria-live="polite">
+        <div class="detail-placeholder" id="detail-placeholder">
+          <span>Pilih penanda pada denah atau area di daftar untuk melihat informasinya.</span>
         </div>
-        
-        <div class="info-panel">
-            <h2>Informasi Area</h2>
-            
-            <!-- Informasi Cluster A -->
-            <div class="area-info" id="cluster-a-info">
-                <h3>Cluster A - Camp & Event</h3>
-                <p>Area Cluster A dirancang khusus untuk kegiatan berkemah dan acara. Area ini memiliki kapasitas yang lebih besar dan dilengkapi dengan fasilitas pendukung untuk berbagai jenis acara.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Area berkemah luas</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area acara terbuka</div>
-                    <div class="feature"><i class="fas fa-check"></i> Akses mudah ke jalan utama</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Cluster B -->
-            <div class="area-info" id="cluster-b-info">
-                <h3>Cluster B - Camp & Campervan</h3>
-                <p>Cluster B adalah area khusus untuk berkemah dan parkir campervan. Area ini dilengkapi dengan fasilitas khusus untuk pengguna campervan seperti akses listrik dan air.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Area campervan</div>
-                    <div class="feature"><i class="fas fa-check"></i> Akses listrik</div>
-                    <div class="feature"><i class="fas fa-check"></i> Akses air</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Cluster C -->
-            <div class="area-info" id="cluster-c-info">
-                <h3>Cluster C - Camp</h3>
-                <p>Cluster C adalah area berkemah yang lokasinya dekat dengan Front Office. Area ini sangat nyaman bagi pengunjung yang ingin akses mudah ke fasilitas utama.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Dekat Front Office</div>
-                    <div class="feature"><i class="fas fa-check"></i> Akses mudah ke fasilitas</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area berkemah nyaman</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Cluster D -->
-            <div class="area-info" id="cluster-d-info">
-                <h3>Cluster D - Camp</h3>
-                <p>Cluster D adalah area berkemah yang lokasinya dekat dengan area Glamping. Area ini cocok bagi pengunjung yang ingin merasakan pengalaman berkemah dengan akses mudah ke fasilitas Glamping.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Dekat area Glamping</div>
-                    <div class="feature"><i class="fas fa-check"></i> Akses mudah ke fasilitas Glamping</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area berkemah nyaman</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Kedai Kopi -->
-            <div class="area-info" id="kedai-kopi-info">
-                <h3>Kedai Kopi</h3>
-                <p>Nikmati berbagai pilihan kopi dan makanan ringan di Kedai Kopi kami. Tempat yang sempurna untuk bersantai sambil menikmati pemandangan alam sekitar.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Berbagai pilihan kopi</div>
-                    <div class="feature"><i class="fas fa-check"></i> Makanan ringan</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area duduk nyaman</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Glamping -->
-            <div class="area-info" id="glamping-info">
-                <h3>Glamping</h3>
-                <p>Rasakan pengalaman berkemah mewah di area Glamping kami. Tenda-tenda berkualitas tinggi dengan fasilitas lengkap untuk kenyamanan Anda.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Tenda mewah</div>
-                    <div class="feature"><i class="fas fa-check"></i> Kasur nyaman</div>
-                    <div class="feature"><i class="fas fa-check"></i> Fasilitas lengkap</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Pemancingan -->
-            <div class="area-info" id="pemancingan-info">
-                <h3>Pemancingan</h3>
-                <p>Area pemancingan kami adalah tempat yang sempurna untuk menikmati hobi memancing. Kolam kami berisi berbagai jenis ikan yang dapat Anda pancing.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Berbagai jenis ikan</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area pemancingan nyaman</div>
-                    <div class="feature"><i class="fas fa-check"></i> Peralatan pancing tersedia</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Kolam -->
-            <div class="area-info" id="kolam-info">
-                <h3>Kolam</h3>
-                <p>Nikmati keindahan kolam kami yang menawarkan pemandangan yang menenangkan. Kolam ini juga menjadi habitat bagi berbagai jenis ikan dan tanaman air.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Pemandangan indah</div>
-                    <div class="feature"><i class="fas fa-check"></i> Area bersantai</div>
-                    <div class="feature"><i class="fas fa-check"></i> Habitat ikan dan tanaman air</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Listrik -->
-            <div class="area-info" id="listrik-info">
-                <h3>Fasilitas Listrik</h3>
-                <p>Area ini menyediakan akses listrik untuk pengunjung yang membutuhkan sumber daya listrik selama berkemah.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Akses listrik 24 jam</div>
-                    <div class="feature"><i class="fas fa-check"></i> Stop kontak tersedia</div>
-                    <div class="feature"><i class="fas fa-check"></i> Aman untuk peralatan elektronik</div>
-                </div>
-            </div>
-            
-            <!-- Informasi Air/Toilet -->
-            <div class="area-info" id="air-toilet-info">
-                <h3>Fasilitas Air & Toilet</h3>
-                <p>Fasilitas air dan toilet kami selalu bersih dan terawat untuk kenyamanan pengunjung. Tersedia air bersih dan toilet yang nyaman.</p>
-                <div class="features">
-                    <div class="feature"><i class="fas fa-check"></i> Air bersih</div>
-                    <div class="feature"><i class="fas fa-check"></i> Toilet bersih</div>
-                    <div class="feature"><i class="fas fa-check"></i> Kamar mandi</div>
-                </div>
-            </div>
-            
-            <div class="legend">
-                <div class="legend-item">
-                    <div class="legend-color"></div>
-                    <span>Cluster A-D</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color"></div>
-                    <span>Fasilitas</span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color"></div>
-                    <span>Area Rekreasi</span>
-                </div>
-            </div>
+        <div class="detail-content" id="detail-content" hidden>
+          <div class="detail-topline">
+            <span class="detail-category" id="detail-category"></span>
+          </div>
+          <h2 id="detail-title"></h2>
+          <p id="detail-description"></p>
+          <ul class="feature-list" id="feature-list"></ul>
+          <div class="detail-media" id="detail-media" role="region" aria-label="Media area terpilih" hidden></div>
         </div>
-    </div>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const markers = document.querySelectorAll('.area-marker');
-            const tooltip = document.getElementById('tooltip');
-            
-            // Tambahkan event listener untuk setiap marker
-            markers.forEach(marker => {
-                // Event hover untuk menampilkan tooltip
-                marker.addEventListener('mouseenter', function(e) {
-                    const area = this.getAttribute('data-area');
-                    let tooltipText = '';
-                    
-                    switch(area) {
-                        case 'cluster-a':
-                            tooltipText = 'Cluster A - Camp & Event';
-                            break;
-                        case 'cluster-b':
-                            tooltipText = 'Cluster B - Camp & Campervan';
-                            break;
-                        case 'cluster-c':
-                            tooltipText = 'Cluster C - Camp';
-                            break;
-                        case 'cluster-d':
-                            tooltipText = 'Cluster D - Camp';
-                            break;
-                        case 'kedai-kopi':
-                            tooltipText = 'Kedai Kopi';
-                            break;
-                        case 'glamping':
-                            tooltipText = 'Glamping';
-                            break;
-                        case 'pemancingan':
-                            tooltipText = 'Pemancingan';
-                            break;
-                        case 'kolam':
-                            tooltipText = 'Kolam';
-                            break;
-                        case 'listrik':
-                            tooltipText = 'Fasilitas Listrik';
-                            break;
-                        case 'air-toilet':
-                            tooltipText = 'Fasilitas Air & Toilet';
-                            break;
-                    }
-                    
-                    tooltip.textContent = tooltipText;
-                    tooltip.classList.add('show');
-                    
-                    // Posisikan tooltip di dekat marker
-                    const rect = this.getBoundingClientRect();
-                    const mapRect = document.getElementById('map').getBoundingClientRect();
-                    
-                    tooltip.style.left = (rect.left - mapRect.left + rect.width / 2 - tooltip.offsetWidth / 2) + 'px';
-                    tooltip.style.top = (rect.top - mapRect.top - tooltip.offsetHeight - 10) + 'px';
-                });
-                
-                // Sembunyikan tooltip saat mouse keluar
-                marker.addEventListener('mouseleave', function() {
-                    tooltip.classList.remove('show');
-                });
-                
-                // Event klik untuk menampilkan informasi area
-                marker.addEventListener('click', function() {
-                    const area = this.getAttribute('data-area');
-                    
-                    // Sembunyikan semua informasi area
-                    document.querySelectorAll('.area-info').forEach(info => {
-                        info.classList.remove('active');
-                    });
-                    
-                    // Tampilkan informasi area yang dipilih
-                    const areaInfo = document.getElementById(`${area}-info`);
-                    if (areaInfo) {
-                        areaInfo.classList.add('active');
-                        
-                        // Scroll ke informasi area
-                        areaInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                });
-            });
-            
-            // Fungsi untuk menyesuaikan posisi marker saat ukuran jendela berubah
-            function adjustMarkerPositions() {
-                const mapImage = document.querySelector('.map-image');
-                if (mapImage.complete) {
-                    // Jika gambar sudah dimuat, tidak perlu melakukan apa-apa
-                    return;
-                }
-                
-                // Jika gambar belum dimuat, tunggu hingga dimuat
-                mapImage.addEventListener('load', function() {
-                    // Posisi marker sudah ditentukan dalam CSS dengan persentase
-                    // sehingga akan otomatis menyesuaikan dengan ukuran gambar
-                });
-            }
-            
-            // Panggil fungsi saat halaman dimuat
-            adjustMarkerPositions();
-            
-            // Panggil fungsi saat ukuran jendela berubah
-            window.addEventListener('resize', adjustMarkerPositions);
+      </section>
+    </aside>
+
+    <section class="map-stage" aria-labelledby="map-heading">
+      <div class="map-toolbar">
+        <div class="map-caption">
+          <span class="map-status-dot" aria-hidden="true"></span>
+          <div class="map-caption-copy">
+            <h2 id="map-heading">Denah kawasan</h2>
+            <p>Skema interaktif · tidak menunjukkan skala ukur</p>
+          </div>
+        </div>
+        <div class="map-controls" role="group" aria-label="Kontrol tampilan denah">
+          <button class="map-control" type="button" data-action="zoom-out" aria-label="Perkecil denah" title="Perkecil">
+            <svg aria-hidden="true"><use href="#icon-minus"></use></svg>
+          </button>
+          <span class="zoom-level" id="zoom-level" aria-live="polite">100%</span>
+          <button class="map-control" type="button" data-action="zoom-in" aria-label="Perbesar denah" title="Perbesar">
+            <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+          </button>
+          <button class="map-control" type="button" data-action="reset" aria-label="Atur ulang tampilan denah" title="Atur ulang">
+            <svg aria-hidden="true"><use href="#icon-reset"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="map-viewport" id="map-viewport" role="group" tabindex="0" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" aria-label="Denah Mata Air Ciburial. Geser dengan mouse atau layar sentuh; gunakan tombol panah saat denah dipilih.">
+        <div class="map-art" id="map-art">
+          <img class="map-image" src="Denah.png" alt="Denah kawasan Mata Air Ciburial" draggable="false">
+          <div id="map-markers" aria-hidden="false"></div>
+        </div>
+        <div class="map-note">
+          <strong>Navigasi denah</strong>
+          Seret peta untuk menggeser. Gunakan tombol panah saat denah dipilih.
+        </div>
+        <div class="map-legend" aria-label="Legenda">
+          <span class="legend-item"><span class="legend-dot camp"></span>Area camping</span>
+          <span class="legend-item"><span class="legend-dot"></span>Rekreasi &amp; fasilitas</span>
+        </div>
+      </div>
+
+      <div class="map-footer">
+        <span class="map-message" id="map-message" aria-live="polite">Pilih penanda untuk melihat detail area.</span>
+        <span class="map-credit">Peta lokasi kawasan tersedia di <a href="https://maps.google.com/?q=-6.701534677382144,106.97313539340013" target="_blank" rel="noopener noreferrer">Google Maps</a>.</span>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">Aktifkan JavaScript untuk menggunakan penanda dan filter denah interaktif.</p></noscript>
+
+  <script>
+    (() => {
+      const defaultAreas = [
+        {
+          id: "cluster-a", name: "Cluster A", subtitle: "Camp & Event", category: "camp",
+          categoryLabel: "Camping", kind: "camp", icon: "tent", marker: "A", x: 40, y: 30,
+          description: "Area berkemah yang juga digunakan untuk kegiatan dan acara terbuka.",
+          features: ["Area berkemah", "Area acara terbuka", "Dekat jalan utama"]
+        },
+        {
+          id: "cluster-b", name: "Cluster B", subtitle: "Camp & Campervan", category: "camp",
+          categoryLabel: "Camping", kind: "camp", icon: "camper", marker: "B", x: 45, y: 25,
+          description: "Area berkemah dan campervan dengan akses listrik serta air.",
+          features: ["Area campervan", "Akses listrik", "Akses air"]
+        },
+        {
+          id: "cluster-c", name: "Cluster C", subtitle: "Area Camp", category: "camp",
+          categoryLabel: "Camping", kind: "camp", icon: "tent", marker: "C", x: 65, y: 30,
+          description: "Area berkemah yang berada dekat dengan Front Office dan fasilitas utama.",
+          features: ["Dekat Front Office", "Akses ke fasilitas utama"]
+        },
+        {
+          id: "cluster-d", name: "Cluster D", subtitle: "Area Camp", category: "camp",
+          categoryLabel: "Camping", kind: "camp", icon: "tent", marker: "D", x: 60, y: 45,
+          description: "Area berkemah yang berada dekat dengan area glamping.",
+          features: ["Dekat area glamping"]
+        },
+        {
+          id: "kedai-kopi", name: "Kedai Kopi", subtitle: "Kopi & makanan ringan", category: "rekreasi",
+          categoryLabel: "Rekreasi", kind: "place", icon: "coffee", marker: "", x: 25, y: 45,
+          description: "Tempat singgah untuk menikmati kopi dan makanan ringan.",
+          features: ["Pilihan kopi", "Makanan ringan", "Area duduk"]
+        },
+        {
+          id: "glamping", name: "Glamping", subtitle: "Menginap di alam", category: "rekreasi",
+          categoryLabel: "Rekreasi", kind: "place", icon: "glamp", marker: "", x: 60, y: 55,
+          description: "Pengalaman menginap di tenda dengan fasilitas untuk beristirahat.",
+          features: ["Tenda", "Kasur", "Fasilitas menginap"]
+        },
+        {
+          id: "pemancingan", name: "Pemancingan", subtitle: "Area memancing", category: "rekreasi",
+          categoryLabel: "Rekreasi", kind: "place", icon: "fish", marker: "", x: 35, y: 55,
+          description: "Area untuk menikmati kegiatan memancing di kolam.",
+          features: ["Kolam pemancingan", "Peralatan pancing tersedia"]
+        },
+        {
+          id: "kolam", name: "Kolam", subtitle: "Area bersantai", category: "rekreasi",
+          categoryLabel: "Rekreasi", kind: "place", icon: "water", marker: "", x: 45, y: 50,
+          description: "Area kolam dan tempat bersantai di sekitar air.",
+          features: ["Area bersantai", "Tanaman air"]
+        },
+        {
+          id: "air-toilet", name: "Air & Toilet", subtitle: "Fasilitas umum", category: "fasilitas",
+          categoryLabel: "Fasilitas", kind: "place", icon: "restroom", marker: "", x: 35, y: 25,
+          description: "Fasilitas air dan toilet untuk pengunjung.",
+          features: ["Air bersih", "Toilet", "Kamar mandi"]
+        }
+      ];
+
+      const storageKey = "ciburial-map-points-v1";
+      const categoryLabels = { camp: "Camping", rekreasi: "Rekreasi", fasilitas: "Fasilitas" };
+      const campingMedia = [
+        {
+          type: "image",
+          src: "camping.png",
+          alt: "Pengunjung menikmati camping di Mata Air Ciburial",
+          caption: "Suasana camping"
+        },
+        {
+          type: "video",
+          src: "air.mp4",
+          poster: "camping.png",
+          label: "Video suasana kawasan Mata Air Ciburial",
+          caption: "Video suasana kawasan"
+        }
+      ];
+      const mediaByArea = {
+        "cluster-a": campingMedia,
+        "cluster-b": campingMedia,
+        "cluster-c": campingMedia,
+        "cluster-d": campingMedia,
+        glamping: [{
+          type: "image",
+          src: "glamping.png",
+          alt: "Tenda glamping di Mata Air Ciburial",
+          caption: "Area glamping"
+        }]
+      };
+      const allowedIcons = new Set(["tent", "camper", "coffee", "glamp", "fish", "water", "restroom", "pin"]);
+      const baseAreaIds = new Set(defaultAreas.map((area) => area.id));
+      let storageWarning = "";
+
+      const copyDefaultAreas = () => defaultAreas.map((area) => ({ ...area, features: [...area.features] }));
+      const isValidStoredArea = (area) => area && typeof area === "object" &&
+        typeof area.id === "string" && /^(cluster-[a-d]|kedai-kopi|glamping|pemancingan|kolam|air-toilet|custom-[a-z0-9-]+)$/.test(area.id) &&
+        typeof area.name === "string" && area.name.trim().length > 0 && area.name.length <= 60 &&
+        typeof area.subtitle === "string" && area.subtitle.length <= 80 &&
+        typeof area.description === "string" && area.description.length <= 300 &&
+        ["camp", "rekreasi", "fasilitas"].includes(area.category) &&
+        Number.isFinite(area.x) && area.x >= 0 && area.x <= 100 &&
+        Number.isFinite(area.y) && area.y >= 0 && area.y <= 100 &&
+        allowedIcons.has(area.icon) && typeof area.marker === "string" &&
+        Array.isArray(area.features) && area.features.length <= 8 &&
+        area.features.every((feature) => typeof feature === "string" && feature.length <= 40);
+
+      const loadAreas = () => {
+        try {
+          const serialized = window.localStorage.getItem(storageKey);
+          if (serialized === null) return copyDefaultAreas();
+          const savedAreas = JSON.parse(serialized);
+          const savedIds = new Set(Array.isArray(savedAreas) ? savedAreas.map((area) => area && area.id) : []);
+          if (!Array.isArray(savedAreas) ||
+              savedAreas.length > 100 ||
+              savedAreas.some((area) => !isValidStoredArea(area)) ||
+              savedIds.size !== savedAreas.length ||
+              [...baseAreaIds].some((id) => !savedIds.has(id))) {
+            throw new Error("Stored map data is invalid.");
+          }
+          return savedAreas.map((area) => ({
+            ...area,
+            categoryLabel: categoryLabels[area.category],
+            kind: area.category === "camp" ? "camp" : "place",
+            features: [...area.features]
+          }));
+        } catch (error) {
+          storageWarning = "Data tersimpan tidak dapat dibaca; informasi default ditampilkan.";
+          return copyDefaultAreas();
+        }
+      };
+
+      const areas = loadAreas();
+
+      const areaList = document.getElementById("area-list");
+      const markerLayer = document.getElementById("map-markers");
+      const searchInput = document.getElementById("area-search");
+      const clearSearch = document.getElementById("clear-search");
+      const count = document.getElementById("area-count");
+      const emptyState = document.getElementById("empty-state");
+      const detailPlaceholder = document.getElementById("detail-placeholder");
+      const detailContent = document.getElementById("detail-content");
+      const detailCategory = document.getElementById("detail-category");
+      const detailTitle = document.getElementById("detail-title");
+      const detailDescription = document.getElementById("detail-description");
+      const featureList = document.getElementById("feature-list");
+      const detailMedia = document.getElementById("detail-media");
+      const mapArt = document.getElementById("map-art");
+      const mapViewport = document.getElementById("map-viewport");
+      const zoomLevel = document.getElementById("zoom-level");
+      const mapMessage = document.getElementById("map-message");
+      const filterButtons = [...document.querySelectorAll("[data-filter]")];
+      let activeFilter = "all";
+      let searchTerm = "";
+      let selectedId = null;
+      let zoom = 1;
+      let panX = 0;
+      let panY = 80;
+      let pointerDrag = null;
+
+      const makeIcon = (name, className) => {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        if (className) svg.setAttribute("class", className);
+        use.setAttribute("href", `#icon-${name}`);
+        svg.append(use);
+        return svg;
+      };
+
+      const searchableText = (area) => `${area.name} ${area.subtitle} ${area.categoryLabel} ${area.description} ${area.features.join(" ")}`.toLocaleLowerCase("id");
+
+      const setStatus = (message) => {
+        mapMessage.textContent = storageWarning ? `${message} ${storageWarning}` : message;
+      };
+
+      const makeAreaRow = (area) => {
+        const item = document.createElement("li");
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "area-row";
+        row.dataset.id = area.id;
+        row.setAttribute("aria-current", "false");
+
+        const icon = document.createElement("span");
+        icon.className = "row-icon";
+        icon.append(makeIcon(area.icon));
+
+        const copy = document.createElement("span");
+        copy.className = "row-copy";
+        const title = document.createElement("span");
+        title.className = "row-title";
+        title.textContent = area.name;
+        const category = document.createElement("span");
+        category.className = "row-category";
+        category.textContent = area.subtitle;
+        copy.append(title, category);
+
+        row.append(icon, copy, makeIcon("arrow", "row-arrow"));
+        row.addEventListener("click", () => selectArea(area.id));
+        item.append(row);
+        return item;
+      };
+
+      const makeMarker = (area) => {
+        const marker = document.createElement("button");
+        marker.type = "button";
+        marker.className = "map-marker";
+        marker.dataset.id = area.id;
+        marker.dataset.kind = area.kind;
+        marker.style.setProperty("--marker-x", `${area.x}%`);
+        marker.style.setProperty("--marker-y", `${area.y}%`);
+        marker.setAttribute("aria-label", `Pilih ${area.name}${area.subtitle ? `, ${area.subtitle}` : ""}`);
+        marker.setAttribute("aria-pressed", "false");
+        marker.title = `${area.name}${area.subtitle ? ` — ${area.subtitle}` : ""}`;
+
+        const glyph = document.createElement("span");
+        glyph.className = "marker-glyph";
+        glyph.append(makeIcon(area.icon));
+        marker.append(glyph);
+        marker.addEventListener("click", () => selectArea(area.id));
+        return marker;
+      };
+
+      const rowById = new Map();
+      const itemById = new Map();
+      const markerById = new Map();
+      const registerArea = (area) => {
+        const item = makeAreaRow(area);
+        const row = item.querySelector(".area-row");
+        const marker = makeMarker(area);
+        rowById.set(area.id, row);
+        itemById.set(area.id, item);
+        markerById.set(area.id, marker);
+        areaList.append(item);
+        markerLayer.append(marker);
+      };
+
+      for (const area of areas) {
+        registerArea(area);
+      }
+
+      const matchingAreas = () => areas.filter((area) => {
+        const matchesFilter = activeFilter === "all" || area.category === activeFilter;
+        return matchesFilter && (!searchTerm || searchableText(area).includes(searchTerm));
+      });
+
+      const showDetails = (area) => {
+        detailPlaceholder.hidden = Boolean(area);
+        detailContent.hidden = !area;
+        if (!area) return;
+
+        detailCategory.textContent = area.categoryLabel;
+        detailTitle.textContent = `${area.name}${area.subtitle && area.kind === "camp" ? ` — ${area.subtitle}` : ""}`;
+        detailDescription.textContent = area.description || "Deskripsi belum ditambahkan.";
+        featureList.replaceChildren();
+        for (const feature of area.features) {
+          const item = document.createElement("li");
+          item.textContent = feature;
+          featureList.append(item);
+        }
+
+        const media = mediaByArea[area.id] || [];
+        detailMedia.replaceChildren();
+        detailMedia.hidden = media.length === 0;
+        for (const asset of media) {
+          const figure = document.createElement("figure");
+          figure.className = "detail-media-item";
+          if (asset.type === "image") {
+            const image = document.createElement("img");
+            image.src = asset.src;
+            image.alt = asset.alt;
+            image.loading = "lazy";
+            figure.append(image);
+          } else if (asset.type === "video") {
+            const video = document.createElement("video");
+            video.controls = true;
+            video.preload = "none";
+            video.playsInline = true;
+            video.poster = asset.poster;
+            video.setAttribute("aria-label", asset.label);
+            video.src = asset.src;
+            figure.append(video);
+          }
+          const caption = document.createElement("figcaption");
+          caption.textContent = asset.caption;
+          figure.append(caption);
+          detailMedia.append(figure);
+        }
+      };
+
+      const render = () => {
+        const visibleAreas = matchingAreas();
+        const visibleIds = new Set(visibleAreas.map((area) => area.id));
+        if (selectedId && !visibleIds.has(selectedId)) selectedId = null;
+
+        for (const area of areas) {
+          const visible = visibleIds.has(area.id);
+          const selected = area.id === selectedId;
+          itemById.get(area.id).hidden = !visible;
+          rowById.get(area.id).setAttribute("aria-current", String(selected));
+          markerById.get(area.id).hidden = !visible;
+          markerById.get(area.id).setAttribute("aria-pressed", String(selected));
+        }
+
+        count.textContent = `${visibleAreas.length} area`;
+        emptyState.hidden = visibleAreas.length !== 0;
+        showDetails(areas.find((area) => area.id === selectedId) || null);
+        setStatus(selectedId
+          ? `${areas.find((area) => area.id === selectedId).name} dipilih.`
+          : "Pilih penanda untuk melihat detail area.");
+      };
+
+      const selectArea = (id) => {
+        selectedId = id;
+        render();
+        const area = areas.find((entry) => entry.id === id);
+        setStatus(`${area.name} dipilih.`);
+      };
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          for (const filterButton of filterButtons) {
+            filterButton.setAttribute("aria-pressed", String(filterButton === button));
+          }
+          render();
         });
-    </script>
+      });
+
+      searchInput.addEventListener("input", () => {
+        searchTerm = searchInput.value.trim().toLocaleLowerCase("id");
+        clearSearch.hidden = searchInput.value.length === 0;
+        render();
+      });
+
+      clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchTerm = "";
+        clearSearch.hidden = true;
+        render();
+        searchInput.focus();
+      });
+
+      const applyMapTransform = () => {
+        const maxX = Math.max(0, (mapArt.clientWidth * zoom - mapViewport.clientWidth) / 2);
+        const maxY = Math.max(0, (mapArt.clientHeight * zoom - mapViewport.clientHeight) / 2);
+        panX = Math.min(maxX, Math.max(-maxX, panX));
+        panY = Math.min(maxY, Math.max(-maxY, panY));
+        mapArt.style.setProperty("--map-scale", zoom);
+        mapArt.style.setProperty("--map-x", `${panX}px`);
+        mapArt.style.setProperty("--map-y", `${panY}px`);
+        zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+      };
+
+      const setZoom = (value) => {
+        zoom = Math.min(2.5, Math.max(.4, value));
+        applyMapTransform();
+      };
+
+      document.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.action;
+          if (action === "zoom-in") setZoom(zoom + .1);
+          if (action === "zoom-out") setZoom(zoom - .1);
+          if (action === "reset") {
+            panX = 0;
+            panY = 80;
+            setZoom(1);
+          }
+        });
+      });
+
+      mapViewport.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        if (event.target.closest("button, a, .map-note, .map-legend")) return;
+        pointerDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY };
+        mapViewport.classList.add("is-dragging");
+        mapViewport.setPointerCapture(event.pointerId);
+      });
+
+      mapViewport.addEventListener("pointermove", (event) => {
+        if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
+        const deltaX = event.clientX - pointerDrag.x;
+        const deltaY = event.clientY - pointerDrag.y;
+        panX = pointerDrag.panX + deltaX;
+        panY = pointerDrag.panY + deltaY;
+        applyMapTransform();
+      });
+
+      const endPan = (event) => {
+        if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
+        pointerDrag = null;
+        mapViewport.classList.remove("is-dragging");
+      };
+
+      mapViewport.addEventListener("pointerup", endPan);
+      mapViewport.addEventListener("pointercancel", endPan);
+      mapViewport.addEventListener("keydown", (event) => {
+        if (event.target !== mapViewport) return;
+        const step = 48;
+        if (event.key === "ArrowLeft") panX += step;
+        else if (event.key === "ArrowRight") panX -= step;
+        else if (event.key === "ArrowUp") panY += step;
+        else if (event.key === "ArrowDown") panY -= step;
+        else return;
+        event.preventDefault();
+        applyMapTransform();
+      });
+
+      setZoom(zoom);
+      render();
+    })();
+  </script>
 </body>
 </html>
